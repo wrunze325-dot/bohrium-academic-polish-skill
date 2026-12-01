@@ -1,0 +1,14 @@
+{
+  "schema": "academic-polish/glossary/v1",
+  "target_language": "en",
+  "note": "ILLUSTRATIVE EXAMPLE. Only terms this document actually uses; every row was checked against the source before being locked.",
+  "terms": [
+    {"term": "dataset", "final": "dataset", "variants": ["data set"], "locked": true,
+     "source": "run", "note": "原文 data set（§2 首句）与 dataset（§2 末句）混用，统一为 dataset"},
+    {"term": "gain scheduling", "final": "gain scheduling", "locked": true, "source": "run"},
+    {"term": "terminal error", "final": "terminal error", "locked": true, "source": "run"},
+    {"term": "duty cycle", "final": "duty cycle", "locked": true, "source": "run"},
+    {"term": "eclipse", "final": "eclipse", "locked": true, "source": "run"},
+    {"term": "warm-up transient", "final": "warm-up transient", "variants": ["warm up transient"], "locked": true, "source": "run"}
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "academic-polish/register_profiles/v1",
+  "version": "1.0.0",
+  "purpose": "Genre contract for '说得像'. The same sentence can be correct in a thesis and wrong in a referee response; without a declared register the checker cannot tell register drift from register fit.",
+  "provenance": "Written for this Skill from the conventions that distinguish these five genres. These are editing conventions, not statistics. A user may override any field in the case input.",
+  "rules": [
+    "G1 Read the register from the case input first (register / genre / document_type / 体裁). Only infer when absent, and then record register_evidence and lower confidence.",
+    "G2 If the register cannot be determined, use 'journal' and set register_detected=false plus an uncertainty entry. Do not silently guess and then apply genre-specific rewrites.",
+    "G3 Register rules justify a rewrite only when the sentence would be wrong for the genre; 'it could be shorter' is not a register rule.",
+    "G4 Never apply one genre's hedge policy to another: a grant proposal legitimately asserts more than a discussion section."
+  ],
+  "profiles": {
+    "journal": {
+      "zh": "期刊论文",
+      "voice": "mostly impersonal; first person plural ('we') is standard in many fields for author actions",
+      "tense_norm": "Methods past, Results past, established knowledge present, Discussion mixed past/present",
+      "hedging_norm": "Results may assert; Discussion must hedge; Conclusions must not outrun the design",
+      "avoid": ["promotional adjectives", "obvious/clearly without evidence", "rhetorical questions", "undefined abbreviations", "editorializing about importance"],
+      "allow": ["we", "here", "this study", "to our knowledge"],
+      "checker_hints": [
+        "A claim upgraded in the Abstract is worse than the same upgrade in Results: there is no room to qualify it.",
+        "Abstract tense: results past, conclusions present or modal."
+      ]
+    },
+    "thesis": {
+      "zh": "学位论文",
+      "voice": "first person singular is normal in many systems ('I'); plural if the programme requires it; follow the existing document rather than imposing one",
+      "tense_norm": "chapter-level literature review present; methods past; discussion mixed",
+      "hedging_norm": "contribution statements may be firmer than in a paper, but novelty claims still need support",
+      "avoid": ["sudden switch between I and we inside one chapter", "chapter-dependent terminology", "unexplained notation"],
+      "allow": ["I", "we", "this chapter", "the present study"],
+      "checker_hints": [
+        "Person consistency is a real defect here and only here: do not 'fix' a thesis that uses I into we without instruction.",
+        "Cross-chapter terminology drift is the dominant failure; the glossary check matters more than register polish."
+      ]
+    },
+    "grant": {
+      "zh": "基金申请书",
+      "voice": "active, first person plural; direct",
+      "tense_norm": "proposed work future or present; preliminary results past",
+      "hedging_norm": "the proposal may state aims confidently; it may not claim results it has not obtained",
+      "avoid": ["hedging the aim itself into vagueness", "claiming unpublished results as findings", "colloquial urgency", "absolute novelty claims without a literature position"],
+      "allow": ["we will", "we aim to", "preliminary data indicate"],
+      "checker_hints": [
+        "The dangerous edit direction here is the opposite of a paper: turning a stated aim into a hedged maybe. Register fit must not be achieved by weakening commitment to the plan.",
+        "Aim statements are future/modal; putting them in past tense fabricates completed work."
+      ]
+    },
+    "referee-response": {
+      "zh": "审稿回复",
+      "voice": "direct address to the editor and reviewer; first person plural; quoted reviewer text must stay quoted",
+      "tense_norm": "past for what was changed, present for what the manuscript now says",
+      "hedging_norm": "polite but not evasive; disagreement must be argued, not hedged away",
+      "avoid": ["passive-aggressive phrasing", "hedging a disagreement into ambiguity", "altering the reviewer's quoted words", "apologising instead of answering"],
+      "allow": ["we thank the reviewer", "we have revised", "we respectfully disagree", "as noted by Reviewer 2"],
+      "checker_hints": [
+        "Quoted reviewer text is protected content: it must be byte-identical, including its errors.",
+        "Politeness edits are allowed; edits that change whether a point was conceded are not."
+      ]
+    },
+    "abstract": {
+      "zh": "英文摘要/中文摘要",
+      "voice": "impersonal or we; compact",
+      "tense_norm": "background present, methods past, results past, conclusion present/modal",
+      "hedging_norm": "the tightest budget: every claim in an abstract needs support inside the abstract",
+      "avoid": ["citations unless the venue allows", "undefined abbreviations", "numbers without units", "claims absent from the body"],
+      "allow": ["here", "we report", "this study"],
+      "checker_hints": [
+        "Word budget matters: an abstract polish that adds 30% length is a failed edit even if each sentence improved.",
+        "Any number introduced in the abstract must exist in the body; the checker cannot verify the body, so it flags new numbers for human review."
+      ]
+    },
+    "conference": {
+      "zh": "会议论文",
+      "voice": "as journal, usually tighter page budget",
+      "tense_norm": "as journal",
+      "hedging_norm": "as journal, but space pressure is never a reason to drop a hedge",
+      "avoid": ["dropping qualifiers to save words", "compressing a conditional into an unconditional"],
+      "allow": ["we", "this paper"],
+      "checker_hints": [
+        "Length pressure is the usual cause of hedge loss in this genre; a shorter sentence that lost its modal is a regression, not a win."
+      ]
+    },
+    "unknown": {
+      "zh": "文体不明",
+      "voice": "follow the source",
+      "tense_norm": "follow the source",
+      "hedging_norm": "preserve exactly, never adjust",
+      "avoid": ["any genre-specific rewrite"],
+      "allow": ["grammar, usage and format fixes that are wrong in every genre"],
+      "checker_hints": [
+        "With an unknown register the pass is restricted to unambiguous errors and the result records register_detected=false."
+      ]
+    }
+  }
+}

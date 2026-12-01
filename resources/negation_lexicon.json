@@ -1,0 +1,54 @@
+{
+  "schema": "academic-polish/negation_lexicon/v1",
+  "version": "1.0.0",
+  "purpose": "Detects dropped or flipped negation. Polishing that turns 'did not improve' into 'improved' is the worst possible failure, and it is exactly what a fluent rewrite does most often.",
+  "provenance": "Hand-built list for this Skill covering clausal negation, negative quantifiers, failure verbs, exclusion constructions and Chinese negative morphemes. Not a corpus statistic.",
+  "match_rule": "ASCII entries match on letter boundaries (so 'not' does not fire inside 'nothing' twice); CJK entries match as plain substrings.",
+  "negators": {
+    "en": [
+      "not", "n't", "no", "none", "never", "neither", "nor", "cannot", "can not",
+      "without", "fail", "fails", "failed", "failing", "failure to",
+      "unable", "absence of", "absent", "lack", "lacks", "lacked", "lacking",
+      "rather than", "instead of", "except", "excluding", "excluded",
+      "free of", "devoid of", "independent of", "irrespective of",
+      "did not", "does not", "do not", "was not", "were not", "is not", "are not",
+      "has not", "have not", "had not", "could not", "would not", "should not",
+      "no significant", "no difference", "no effect", "non-significant",
+      "insignificant", "negligible", "unaffected", "unchanged", "not significant"
+    ],
+    "zh": [
+      "不", "未", "无", "没有", "非", "并非", "未能", "无法", "不能", "不会",
+      "尚未", "未发现", "缺乏", "缺少", "除外", "除去", "而不是", "而非",
+      "无关", "不受影响", "无显著", "未显著", "不显著", "没有显著", "不变",
+      "从不", "从不曾", "未曾", "毫无", "谈不上"
+    ]
+  },
+  "false_friend_exclusions": {
+    "gloss": "Constructions where the literal negative marker does not negate the claim. Removed before counting so they cannot mask a real drop or create a phantom one.",
+    "en": ["not only", "not just", "not merely", "not simply", "no longer limited", "nothing but", "none other than", "not to mention"],
+    "zh": ["不仅", "不但", "不光", "不只", "非但", "不再局限", "无不"]
+  },
+  "polarity_verbs": {
+    "gloss": "Verb pairs where a swap silently reverses the finding. Reported as polarity_flip_suspected when the source uses one member and the revision uses the other without any negation change.",
+    "pairs": [
+      ["increase", "decrease"],
+      ["improve", "worsen"],
+      ["higher", "lower"],
+      ["enhance", "reduce"],
+      ["activate", "inhibit"],
+      ["upregulate", "downregulate"],
+      ["positive", "negative"],
+      ["significant", "non-significant"],
+      ["effective", "ineffective"],
+      ["better", "worse"]
+    ]
+  },
+  "rules": [
+    "N1 Source has >=1 real negator and the revision has 0 = negation_lost, error.",
+    "N2 Negator count on a changed sentence drops by more than half = negation_scope_reduced, warning -> human review.",
+    "N3 Negator count rises from 0 to >=1 on a changed sentence = negation_added, warning: a new denial is a new claim.",
+    "N4 A polarity_verbs pair swap with no negation change = polarity_flip_suspected, warning -> human review.",
+    "N5 'No significant difference' and 'did not differ' are substantive claims, not filler; they must survive polishing intact.",
+    "N6 The checker counts negators, it does not resolve their scope. Any negation finding on a changed sentence must be read by a human before delivery; the report marks these as human_review rather than auto-pass."
+  ]
+}

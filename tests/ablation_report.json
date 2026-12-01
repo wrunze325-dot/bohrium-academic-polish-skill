@@ -1,0 +1,140 @@
+{
+ "schema": "academic-polish/ablation/v1",
+ "generated_at": "2026-12-01T10:39:47+08:00",
+ "skill_version": "1.0.0",
+ "seconds": 1.86,
+ "fixture": "examples/sample_source.md（合成示例，非正式案例）",
+ "method": "对 verify.py 的每个检查 code，屏蔽它的产出后重跑 17 个注入用例；统计期望命中该 code 的用例中，有多少会完全失守。",
+ "baseline_all_detected": true,
+ "defect_total": 17,
+ "rows": [
+  {
+   "blocked_code": "bad_type",
+   "defect_cases_relying": [
+    "D11"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "causation_downgraded",
+   "defect_cases_relying": [
+    "D16"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "citation_missing",
+   "defect_cases_relying": [
+    "D05"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "correlation_to_causation",
+   "defect_cases_relying": [
+    "D02"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "coverage_missing",
+   "defect_cases_relying": [
+    "D09"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "negation_added",
+   "defect_cases_relying": [
+    "D17"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "negation_lost",
+   "defect_cases_relying": [
+    "D03"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "number_missing",
+   "defect_cases_relying": [
+    "D07"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "original_mismatch",
+   "defect_cases_relying": [
+    "D13"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "polished_unknown_pid",
+   "defect_cases_relying": [
+    "D10"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "reason_missing",
+   "defect_cases_relying": [
+    "D12"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "term_variant_present",
+   "defect_cases_relying": [
+    "D14"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "type_mismatch",
+   "defect_cases_relying": [
+    "D08"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "uncertainty_lost",
+   "defect_cases_relying": [
+    "D01"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "xref_missing",
+   "defect_cases_relying": [
+    "D06"
+   ],
+   "missed_if_removed": 1
+  },
+  {
+   "blocked_code": "absolutizer_added",
+   "defect_cases_relying": [],
+   "missed_if_removed": 0
+  },
+  {
+   "blocked_code": "number_fabricated",
+   "defect_cases_relying": [],
+   "missed_if_removed": 0
+  },
+  {
+   "blocked_code": "register_editorializing",
+   "defect_cases_relying": [],
+   "missed_if_removed": 0
+  }
+ ],
+ "coverage": {
+  "codes_with_exclusive_defects": 15,
+  "defect_cases": 17
+ },
+ "limits": [
+  "只覆盖 selftest 的 17 个注入用例，不代表全部失效模式。",
+  "屏蔽粒度是 code，不是代码行；一个 code 可能由多处判断产出。"
+ ]
+}

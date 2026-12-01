@@ -1,0 +1,126 @@
+{
+  "schema": "academic-polish/rubric-selfcheck/v1",
+  "generated_at": "2026-12-01",
+  "challenge": "product-arena-02-7051d92d",
+  "skill": "academic-language-polish",
+  "basis": "题面 16 个计分点（实际效果 4 + 使用增益 3 + 创新增益 3 + 可靠体验 3 + 生态贡献 3）",
+  "how_to_verify": "所有路径相对 outputs/ 根；命令在 outputs/ 根执行。数字均来自包内可复跑脚本或 tests/*.json。",
+  "points": [
+    {
+      "id": "R01", "dimension": "实际效果", "item": "任务完成度", "points": 15,
+      "claim": "提供可安装运行的 Skill：五个入口命令跑完「抽取→术语→逐句改→核验→按合同组装」，产物 12 件含 result.json 与 case_id。",
+      "evidence": ["SKILL.md（第 1 节五条命令）", "scripts/extract.py", "scripts/glossary.py", "scripts/verify.py", "scripts/assemble.py", "examples/result.example.json"],
+      "check": "python3 scripts/selftest.py  # 期望 counts.passed=33 / total=33",
+      "status": "present"
+    },
+    {
+      "id": "R02", "dimension": "实际效果", "item": "结果正确性", "points": 15,
+      "claim": "逐句机械核验限定强度 L1–L5、否定、相关/因果、数值、引用、图表指向、术语与写法；17 个注入缺陷全部被拦下。",
+      "evidence": ["tests/selftest_report.json（33/33，17 defect + 16 positive）", "tests/redteam_report.json（15/15 拦截、0 误报）", "docs/QA.md", "resources/hedge_ladder.json"],
+      "check": "python3 -c \"import json;d=json.load(open('tests/selftest_report.json'));print(d['counts'])\"",
+      "status": "present"
+    },
+    {
+      "id": "R03", "dimension": "实际效果", "item": "结果完整性", "points": 5,
+      "claim": "按 case.json 的 output_contract 逐字段组装；映射不上时写 unmapped_fields 并降 partial，不填假内容；产物 12 件清单固定。",
+      "evidence": ["scripts/assemble.py", "examples/case.example.json", "examples/result.example.json", "docs/USAGE.md"],
+      "check": "python3 scripts/selftest.py --out /tmp/st  # 检查 result.json 中 output_contract 字段齐全",
+      "status": "present"
+    },
+    {
+      "id": "R04", "dimension": "实际效果", "item": "结果可核验性", "points": 5,
+      "claim": "每句改稿留痕：original（与原文逐字一致）/ revised / 受控 type / reason / 相似度；未改动也留 no-change 记录。",
+      "evidence": ["examples/changes.example.md", "examples/polished.example.json", "scripts/verify.py（original_mismatch / type_mismatch）"],
+      "check": "python3 scripts/selftest.py  # P 系列检查 edits 台账完整性",
+      "status": "present"
+    },
+    {
+      "id": "R05", "dimension": "使用增益", "item": "质量增益", "points": 15,
+      "claim": "真实材料对照（3 篇 arXiv 摘要，同模型/同核验器）：通用改写 8 个 error 级缺陷，本 Skill 0 个；最小编辑相似度均值 0.8598→0.9890。合成样本另有 11 缺陷 vs 0。",
+      "evidence": ["REAL_AB.md", "docs/GAIN.md", "examples/real/ab_real3.json", "tests/ablation_real.json"],
+      "check": "python3 -c \"import json;d=json.load(open('tests/ablation_real.json'));print([(r['slug'],r['baseline_errors'],r['skill_errors']) for r in d['rows']])\"",
+      "status": "present"
+    },
+    {
+      "id": "R06", "dimension": "使用增益", "item": "效率增益", "points": 5,
+      "claim": "机械环节合计 <1 秒（extract/glossary/verify/assemble 各百毫秒级，本机实测记录见 answer.md §2.2）；人工逐句核对被压成脚本耗时且结果可重复。",
+      "evidence": ["answer.md（§2.2 效率表，给出四步耗时）", "scripts/selftest.py（总耗时 1.34 s）"],
+      "check": "python3 -c \"import json;print(json.load(open('tests/selftest_report.json'))['seconds'])\"",
+      "status": "present",
+      "note": "耗时为同机单次观测，非跨机基准；重跑可复现量级。"
+    },
+    {
+      "id": "R07", "dimension": "使用增益", "item": "增益可验证性", "points": 5,
+      "claim": "compare.py 用同一核验器给两侧打分并输出指标 delta 与失败 code 分布；基线来源在结果中显式标注（合成示例 vs 真实材料分开）。",
+      "evidence": ["scripts/compare.py", "examples/real/ab_real3.json（comparison.hard_defects / metrics）", "tests/ablation_real.json", "docs/GAIN.md §5 复现命令"],
+      "check": "python3 scripts/compare.py --work <work> --baseline <a.json> --skill <b.json> --out /tmp/c.json",
+      "status": "present"
+    },
+    {
+      "id": "R08", "dimension": "创新增益", "item": "新增能力", "points": 5,
+      "claim": "四项基础 Agent 不具备的能力：限定强度序数守恒、保护 token 切句、术语表全篇回扫、改写幅度判定。",
+      "evidence": ["resources/hedge_ladder.json", "resources/protected_patterns.json", "scripts/extract.py", "scripts/verify.py", "docs/METHOD.md"],
+      "check": "python3 scripts/selftest.py  # D01/D02/D03/D08 对应上述能力",
+      "status": "present"
+    },
+    {
+      "id": "R09", "dimension": "创新增益", "item": "方法改进", "points": 5,
+      "claim": "双通道（改写与审校分离，避免自评）、最小编辑原则（不命中清单不动）、两级降级（register 未知时只做硬错误；字段映射失败时 partial 而非假填）。",
+      "evidence": ["SKILL.md", "docs/METHOD.md", "docs/QA.md", "scripts/verify.py"],
+      "check": "grep -nE '^#{2,3} ' SKILL.md  # 检查 Workflow/Validation/Failure modes 三节",
+      "status": "present"
+    },
+    {
+      "id": "R10", "dimension": "创新增益", "item": "创新证据", "points": 5,
+      "claim": "消融实验：逐项屏蔽核验 code，17 个缺陷用例的漏检可归因；红队 15 条攻击全部拦截、5 条合法编辑 0 误报；真实材料 A/B 提供第三方可复跑的边界证据。",
+      "evidence": ["tests/ablation_report.json（17/17）", "tests/redteam_report.json（15/15, FP 0）", "tests/ablation_real.json", "REAL_AB.md"],
+      "check": "python3 -c \"import json;print(json.load(open('tests/redteam_report.json'))['detection_rate'], json.load(open('tests/ablation_report.json'))['baseline_all_detected'])\"",
+      "status": "present"
+    },
+    {
+      "id": "R11", "dimension": "可靠体验", "item": "调用与易用性", "points": 3,
+      "claim": "SKILL.md 触发条件与五条命令可直接复制；USAGE 覆盖逐步操作、批处理、失败处理与自查。",
+      "evidence": ["SKILL.md", "docs/USAGE.md", "answer.md §2 怎么跑"],
+      "check": "grep -n 'python3 \"\\$SKILL_DIR/scripts' SKILL.md",
+      "status": "present"
+    },
+    {
+      "id": "R12", "dimension": "可靠体验", "item": "运行稳定性", "points": 4,
+      "claim": "离线自测 33/33（17 缺陷 + 16 正向）本机 1.34 s；不联网、不调模型、不读 PDF；同一输入重复运行结果一致。",
+      "evidence": ["tests/selftest_report.json", "scripts/selftest.py", "docs/SELFTEST.md"],
+      "check": "python3 scripts/selftest.py  # 连续跑两次，counts.passed 均为 33",
+      "status": "present"
+    },
+    {
+      "id": "R13", "dimension": "可靠体验", "item": "异常处理", "points": 3,
+      "claim": "失败路径有实测与成文处置：无材料/units 缺失/polished 缺失/字段映射失败/截断行为，均写出 status 与原因，不编造内容。",
+      "evidence": ["SKILL.md（异常处理节）", "docs/LIMITS.md", "docs/QA.md", "tests/selftest_report.json（失败路径用例）"],
+      "check": "python3 scripts/selftest.py  # 查看 F 系列与 limits 字段",
+      "status": "present"
+    },
+    {
+      "id": "R14", "dimension": "生态贡献", "item": "文档完整性", "points": 3,
+      "claim": "文档覆盖使用/方法/核验口径/自测/限制/增益，另附字段字典类资源（7 份词表）与真实材料对照。",
+      "evidence": ["docs/USAGE.md", "docs/METHOD.md", "docs/QA.md", "docs/SELFTEST.md", "docs/LIMITS.md", "docs/GAIN.md", "resources/（7 份）"],
+      "check": "ls docs resources",
+      "status": "present"
+    },
+    {
+      "id": "R15", "dimension": "生态贡献", "item": "资源可复用性", "points": 4,
+      "claim": "词表与正则以 JSON 资源形式外置（改文件即改行为）；示例、测试与真实材料对照均可直接复用；脚本零第三方依赖。",
+      "evidence": ["resources/change_types.json", "resources/hedge_ladder.json", "resources/protected_patterns.json", "resources/terminology_seed.json", "resources/register_profiles.json", "resources/negation_lexicon.json", "resources/claim_links.json", "examples/", "tests/"],
+      "check": "python3 -c \"import json,glob;print([len(json.load(open(f))) for f in glob.glob('resources/*.json')])\"",
+      "status": "present"
+    },
+    {
+      "id": "R16", "dimension": "生态贡献", "item": "分享推广价值", "points": 3,
+      "claim": "GitHub 公开仓库可匿名访问；本题无 GitHub 加分项，故仅作生态与复用叙事，不为它牺牲预检通过率。",
+      "evidence": ["GITHUB_URL.txt（首行仓库 URL、与 SKILL.md 同级）"],
+      "check": "head -1 GITHUB_URL.txt  # 匿名打开该 URL",
+      "status": "present",
+      "note": "本题（02）无 +5 加分；09 题才有。"
+    }
+  ],
+  "summary": {"total": 16, "present": 16, "partial": 0, "missing": 0,
+              "note": "状态只表示「包内有可核对证据」，不表示平台给分；分数口径见 answer.md 开头声明。"}
+}

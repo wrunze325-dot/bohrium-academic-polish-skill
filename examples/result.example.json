@@ -1,0 +1,1423 @@
+{
+ "schema": "academic-polish/result/v1",
+ "version": "1.0.0",
+ "case_id": "example-001",
+ "status": "success",
+ "case_status": "complete",
+ "status_reason": "全部必修单元已处理，且机器核验无 blocking/error",
+ "register": "journal",
+ "register_detected": false,
+ "register_evidence": "未声明文体，按期刊论文处理（register_detected=false）",
+ "language": "en",
+ "task": null,
+ "polished_text": "# Adaptive Gain Scheduling for Low-Thrust Orbit Raising\n\n## Abstract\n\nLow-thrust transfers require long burn arcs, and fixed-gain controllers are known to lose accuracy near the eclipse boundary. We present a scheduling law that adjusts the proportional gain as a function of thrust duty cycle. Across 42 simulated transfers the schedule reduces the terminal position error from 12.7 km to 3.4 km. These results prove that gain scheduling is necessary for reliable low-thrust orbit raising.\n\n## 1 Introduction\n\nElectric propulsion is attractive because it offers high specific impulse. Prior work reports terminal errors between 8 km and 25 km for fixed-gain controllers [12,13]. Several authors attribute this spread to duty-cycle variation; however, the evidence is only correlated with eclipse duration (Figure 2). We hypothesize that the dominant term is the thruster warm-up transient.\n\n## 2 Methods\n\nThe controller was tuned on a dataset of 42 transfers and validated on a held-out test set of 9 transfers. Thrust was modelled at 12.5 mN with a duty cycle of 0.62. Gain updates occur every 30 s. The dataset was split so that no orbital regime appears in both partitions.\n\n## 3 Results\n\nTerminal error falls from 12.7 km to 3.4 km (p < 0.01). The improvement is largest when the eclipse fraction exceeds 0.35. No significant difference was observed between the two gain bounds. Figure 3 shows the error distribution.\n\n## 4 Discussion\n\nThe schedule may generalise to higher thrust levels, but this remains unclear because only one thrust setting was tested. Because the gain depends on duty cycle, the method causes lower sensitivity to warm-up transients. Further work is needed to establish whether the same law holds for direct-to-orbit missions.\n",
+ "edits": [
+  {
+   "pid": "U0001",
+   "location": "§Adaptive Gain Scheduling for Low-Thrust Orbit Raising ¶1 s.1",
+   "section": "Adaptive Gain Scheduling for Low-Thrust Orbit Raising",
+   "kind": "heading",
+   "page": null,
+   "original": "# Adaptive Gain Scheduling for Low-Thrust Orbit Raising",
+   "revised": "# Adaptive Gain Scheduling for Low-Thrust Orbit Raising",
+   "type": "no-change",
+   "also": [],
+   "reason": "标题无硬错误，按最小编辑原则不动",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": []
+  },
+  {
+   "pid": "U0002",
+   "location": "§Abstract ¶2 s.1",
+   "section": "Abstract",
+   "kind": "heading",
+   "page": null,
+   "original": "## Abstract",
+   "revised": "## Abstract",
+   "type": "no-change",
+   "also": [],
+   "reason": "章节标题，无需改动",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": []
+  },
+  {
+   "pid": "U0003",
+   "location": "§Abstract ¶3 s.1",
+   "section": "Abstract",
+   "kind": "body",
+   "page": null,
+   "original": "Low-thrust transfers require long burn arcs, and fixed-gain controllers are known to loses accuracy near the eclipse boundary.",
+   "revised": "Low-thrust transfers require long burn arcs, and fixed-gain controllers are known to lose accuracy near the eclipse boundary.",
+   "type": "grammar",
+   "also": [],
+   "reason": "be known to 后接动词原形，loses 改为 lose（主谓一致/动词形式）",
+   "changed": true,
+   "similarity": 0.996,
+   "protected": [],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "loses",
+     "to": "lose"
+    }
+   ]
+  },
+  {
+   "pid": "U0004",
+   "location": "§Abstract ¶3 s.2",
+   "section": "Abstract",
+   "kind": "body",
+   "page": null,
+   "original": "We present a scheduling law that adjust the proportional gain as a function of thrust duty cycle.",
+   "revised": "We present a scheduling law that adjusts the proportional gain as a function of thrust duty cycle.",
+   "type": "grammar",
+   "also": [],
+   "reason": "关系从句主语 a scheduling law 为单数，adjust 改为 adjusts",
+   "changed": true,
+   "similarity": 0.9949,
+   "protected": [],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "adjust",
+     "to": "adjusts"
+    }
+   ]
+  },
+  {
+   "pid": "U0005",
+   "location": "§Abstract ¶3 s.3",
+   "section": "Abstract",
+   "kind": "body",
+   "page": null,
+   "original": "Across 42 simulated transfers the schedule reduce the terminal position error from 12.7 km to 3.4 km.",
+   "revised": "Across 42 simulated transfers the schedule reduces the terminal position error from 12.7 km to 3.4 km.",
+   "type": "grammar",
+   "also": [],
+   "reason": "主语 the schedule 单数，reduce 改为 reduces；数值与单位未动",
+   "changed": true,
+   "similarity": 0.9951,
+   "protected": [
+    "42",
+    "12.7 km",
+    "3.4 km"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "reduce",
+     "to": "reduces"
+    }
+   ]
+  },
+  {
+   "pid": "U0006",
+   "location": "§Abstract ¶3 s.4",
+   "section": "Abstract",
+   "kind": "body",
+   "page": null,
+   "original": "These results proves that gain scheduling is necessary for reliable low-thrust orbit raising.",
+   "revised": "These results prove that gain scheduling is necessary for reliable low-thrust orbit raising.",
+   "type": "grammar",
+   "also": [],
+   "reason": "These results 复数，proves 改为 prove。作者原句的 necessary（强断言）保持不变，未做任何弱化",
+   "changed": true,
+   "similarity": 0.9946,
+   "protected": [],
+   "hedge_level_before": 5,
+   "hedge_level_after": 5,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "proves",
+     "to": "prove"
+    }
+   ]
+  },
+  {
+   "pid": "U0007",
+   "location": "§1 Introduction ¶4 s.1",
+   "section": "1 Introduction",
+   "kind": "heading",
+   "page": null,
+   "original": "## 1 Introduction",
+   "revised": "## 1 Introduction",
+   "type": "no-change",
+   "also": [],
+   "reason": "章节标题，无需改动",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [
+    "1"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": []
+  },
+  {
+   "pid": "U0008",
+   "location": "§1 Introduction ¶5 s.1",
+   "section": "1 Introduction",
+   "kind": "body",
+   "page": null,
+   "original": "Electric propulsion is attractive because it offer high specific impulse.",
+   "revised": "Electric propulsion is attractive because it offers high specific impulse.",
+   "type": "grammar",
+   "also": [],
+   "reason": "主语 it 单数，offer 改为 offers",
+   "changed": true,
+   "similarity": 0.9932,
+   "protected": [],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "offer",
+     "to": "offers"
+    }
+   ]
+  },
+  {
+   "pid": "U0009",
+   "location": "§1 Introduction ¶5 s.2",
+   "section": "1 Introduction",
+   "kind": "body",
+   "page": null,
+   "original": "Prior work report terminal errors between 8 km and 25 km for fixed-gain controllers [12,13].",
+   "revised": "Prior work reports terminal errors between 8 km and 25 km for fixed-gain controllers [12,13].",
+   "type": "grammar",
+   "also": [],
+   "reason": "Prior work 这里指文献集合，作单数，report 改为 reports；引用编号 [12,13] 原样保留",
+   "changed": true,
+   "similarity": 0.9946,
+   "protected": [
+    "8 km",
+    "25 km",
+    "[12,13]"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "report",
+     "to": "reports"
+    }
+   ]
+  },
+  {
+   "pid": "U0010",
+   "location": "§1 Introduction ¶5 s.3",
+   "section": "1 Introduction",
+   "kind": "body",
+   "page": null,
+   "original": "Several authors attribute this spread to duty-cycle variation, however the evidence is only correlated with eclipse duration (Figure 2).",
+   "revised": "Several authors attribute this spread to duty-cycle variation; however, the evidence is only correlated with eclipse duration (Figure 2).",
+   "type": "format",
+   "also": [],
+   "reason": "两个独立句用逗号连接（comma splice），改为分号并补 however 后的逗号；correlated 与 only 原样保留，未升级为因果",
+   "changed": true,
+   "similarity": 0.989,
+   "protected": [
+    "Figure 2"
+   ],
+   "hedge_level_before": 3,
+   "hedge_level_after": 3,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "variation, however",
+     "to": "variation; however,"
+    }
+   ]
+  },
+  {
+   "pid": "U0011",
+   "location": "§1 Introduction ¶5 s.4",
+   "section": "1 Introduction",
+   "kind": "body",
+   "page": null,
+   "original": "We hypothesize that the dominant term is the thruster warm-up transient.",
+   "revised": "We hypothesize that the dominant term is the thruster warm-up transient.",
+   "type": "no-change",
+   "also": [],
+   "reason": "hypothesize 已是恰当的学术限定，句子无硬错误",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": []
+  },
+  {
+   "pid": "U0012",
+   "location": "§2 Methods ¶6 s.1",
+   "section": "2 Methods",
+   "kind": "heading",
+   "page": null,
+   "original": "## 2 Methods",
+   "revised": "## 2 Methods",
+   "type": "no-change",
+   "also": [],
+   "reason": "章节标题，无需改动",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [
+    "2"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": []
+  },
+  {
+   "pid": "U0013",
+   "location": "§2 Methods ¶7 s.1",
+   "section": "2 Methods",
+   "kind": "body",
+   "page": null,
+   "original": "The controller was tuned on a data set of 42 transfers and validated on a held-out test set of 9 transfers.",
+   "revised": "The controller was tuned on a dataset of 42 transfers and validated on a held-out test set of 9 transfers.",
+   "type": "terminology",
+   "also": [],
+   "reason": "全文统一为 dataset（第 2 节下文写作 The dataset），消除 data set / dataset 混用；数值未动",
+   "changed": true,
+   "similarity": 0.9953,
+   "protected": [
+    "42",
+    "9"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "data set",
+     "to": "dataset"
+    }
+   ]
+  },
+  {
+   "pid": "U0014",
+   "location": "§2 Methods ¶7 s.2",
+   "section": "2 Methods",
+   "kind": "body",
+   "page": null,
+   "original": "Thrust was modelled at 12.5 mN with a duty cycle of 0.62.",
+   "revised": "Thrust was modelled at 12.5 mN with a duty cycle of 0.62.",
+   "type": "no-change",
+   "also": [],
+   "reason": "modelled 为英式拼写，与全文一致，不改；数值与单位原样",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [
+    "12.5 mN",
+    "0.62"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": []
+  },
+  {
+   "pid": "U0015",
+   "location": "§2 Methods ¶7 s.3",
+   "section": "2 Methods",
+   "kind": "body",
+   "page": null,
+   "original": "Gain updates occur every 30 s.",
+   "revised": "Gain updates occur every 30 s.",
+   "type": "no-change",
+   "also": [],
+   "reason": "句子无硬错误",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [
+    "30 s"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": []
+  },
+  {
+   "pid": "U0016",
+   "location": "§2 Methods ¶7 s.4",
+   "section": "2 Methods",
+   "kind": "body",
+   "page": null,
+   "original": "The dataset was split so that no orbital regime appear in both partitions.",
+   "revised": "The dataset was split so that no orbital regime appears in both partitions.",
+   "type": "grammar",
+   "also": [],
+   "reason": "no orbital regime 视作单数主语，appear 改为 appears；否定词 no 保留",
+   "changed": true,
+   "similarity": 0.9933,
+   "protected": [],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "appear",
+     "to": "appears"
+    }
+   ]
+  },
+  {
+   "pid": "U0017",
+   "location": "§3 Results ¶8 s.1",
+   "section": "3 Results",
+   "kind": "heading",
+   "page": null,
+   "original": "## 3 Results",
+   "revised": "## 3 Results",
+   "type": "no-change",
+   "also": [],
+   "reason": "章节标题，无需改动",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [
+    "3"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": []
+  },
+  {
+   "pid": "U0018",
+   "location": "§3 Results ¶9 s.1",
+   "section": "3 Results",
+   "kind": "body",
+   "page": null,
+   "original": "Terminal error fall from 12.7 km to 3.4 km (p < 0.01).",
+   "revised": "Terminal error falls from 12.7 km to 3.4 km (p < 0.01).",
+   "type": "grammar",
+   "also": [],
+   "reason": "主语 Terminal error 单数，fall 改为 falls；12.7 km、3.4 km、p < 0.01 原样保留",
+   "changed": true,
+   "similarity": 0.9908,
+   "protected": [
+    "12.7 km",
+    "3.4 km",
+    "p < 0.01"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "fall",
+     "to": "falls"
+    }
+   ]
+  },
+  {
+   "pid": "U0019",
+   "location": "§3 Results ¶9 s.2",
+   "section": "3 Results",
+   "kind": "body",
+   "page": null,
+   "original": "The improvement is largest when the eclipse fraction exceed 0.35.",
+   "revised": "The improvement is largest when the eclipse fraction exceeds 0.35.",
+   "type": "grammar",
+   "also": [],
+   "reason": "主语 the eclipse fraction 单数，exceed 改为 exceeds；数值 0.35 未动",
+   "changed": true,
+   "similarity": 0.9924,
+   "protected": [
+    "0.35"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "exceed",
+     "to": "exceeds"
+    }
+   ]
+  },
+  {
+   "pid": "U0020",
+   "location": "§3 Results ¶9 s.3",
+   "section": "3 Results",
+   "kind": "body",
+   "page": null,
+   "original": "No significant difference was observed between the two gain bounds.",
+   "revised": "No significant difference was observed between the two gain bounds.",
+   "type": "no-change",
+   "also": [],
+   "reason": "否定性结论完整（No significant difference），句法正确，不动——此类句子最容易被润色误改",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [],
+   "hedge_level_before": 4,
+   "hedge_level_after": 4,
+   "diff": []
+  },
+  {
+   "pid": "U0021",
+   "location": "§3 Results ¶9 s.4",
+   "section": "3 Results",
+   "kind": "body",
+   "page": null,
+   "original": "Figure 3 show the error distribution.",
+   "revised": "Figure 3 shows the error distribution.",
+   "type": "grammar",
+   "also": [],
+   "reason": "主语 Figure 3 单数，show 改为 shows；图表编号未动",
+   "changed": true,
+   "similarity": 0.9867,
+   "protected": [
+    "Figure 3"
+   ],
+   "hedge_level_before": 4,
+   "hedge_level_after": 4,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "show",
+     "to": "shows"
+    }
+   ]
+  },
+  {
+   "pid": "U0022",
+   "location": "§4 Discussion ¶10 s.1",
+   "section": "4 Discussion",
+   "kind": "heading",
+   "page": null,
+   "original": "## 4 Discussion",
+   "revised": "## 4 Discussion",
+   "type": "no-change",
+   "also": [],
+   "reason": "章节标题，无需改动",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [
+    "4"
+   ],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": []
+  },
+  {
+   "pid": "U0023",
+   "location": "§4 Discussion ¶11 s.1",
+   "section": "4 Discussion",
+   "kind": "body",
+   "page": null,
+   "original": "The schedule may generalise to higher thrust levels, but this remains unclear because only one thrust setting was tested.",
+   "revised": "The schedule may generalise to higher thrust levels, but this remains unclear because only one thrust setting was tested.",
+   "type": "no-change",
+   "also": [],
+   "reason": "may 与 remains unclear 是作者对推广性的限定，属于必须守恒的主张强度，不改",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [],
+   "hedge_level_before": 2,
+   "hedge_level_after": 2,
+   "diff": []
+  },
+  {
+   "pid": "U0024",
+   "location": "§4 Discussion ¶11 s.2",
+   "section": "4 Discussion",
+   "kind": "body",
+   "page": null,
+   "original": "Because the gain depends on duty cycle, the method cause lower sensitivity to warm-up transients.",
+   "revised": "Because the gain depends on duty cycle, the method causes lower sensitivity to warm-up transients.",
+   "type": "grammar",
+   "also": [],
+   "reason": "主语 the method 单数，cause 改为 causes；因果表述属原文所有，未加强也未削弱",
+   "changed": true,
+   "similarity": 0.9949,
+   "protected": [],
+   "hedge_level_before": 0,
+   "hedge_level_after": 0,
+   "diff": [
+    {
+     "op": "replace",
+     "from": "cause",
+     "to": "causes"
+    }
+   ]
+  },
+  {
+   "pid": "U0025",
+   "location": "§4 Discussion ¶11 s.3",
+   "section": "4 Discussion",
+   "kind": "body",
+   "page": null,
+   "original": "Further work is needed to establish whether the same law holds for direct-to-orbit missions.",
+   "revised": "Further work is needed to establish whether the same law holds for direct-to-orbit missions.",
+   "type": "no-change",
+   "also": [],
+   "reason": "句子无硬错误；establish whether 表达的是待检验状态，不改",
+   "changed": false,
+   "similarity": 1.0,
+   "protected": [],
+   "hedge_level_before": 5,
+   "hedge_level_after": 5,
+   "diff": []
+  }
+ ],
+ "terminology": [
+  {
+   "term": "dataset",
+   "final": "dataset",
+   "zh": "",
+   "abbr": "",
+   "locked": true,
+   "source": "run",
+   "first_at": "§2 Methods ¶7 s.4",
+   "occurrences_source": 1,
+   "occurrences_revised": 2,
+   "unified": true,
+   "variants": [
+    "data set"
+   ],
+   "note": "原文 data set（§2 首句）与 dataset（§2 末句）混用，统一为 dataset"
+  },
+  {
+   "term": "gain scheduling",
+   "final": "gain scheduling",
+   "zh": "",
+   "abbr": "",
+   "locked": true,
+   "source": "run",
+   "first_at": "§Adaptive Gain Scheduling for Low-Thrust Orbit Raising ¶1 s.1",
+   "occurrences_source": 2,
+   "occurrences_revised": 2,
+   "unified": true,
+   "variants": [],
+   "note": ""
+  },
+  {
+   "term": "terminal error",
+   "final": "terminal error",
+   "zh": "",
+   "abbr": "",
+   "locked": true,
+   "source": "run",
+   "first_at": "§3 Results ¶9 s.1",
+   "occurrences_source": 1,
+   "occurrences_revised": 1,
+   "unified": true,
+   "variants": [],
+   "note": ""
+  },
+  {
+   "term": "duty cycle",
+   "final": "duty cycle",
+   "zh": "",
+   "abbr": "",
+   "locked": true,
+   "source": "run",
+   "first_at": "§Abstract ¶3 s.2",
+   "occurrences_source": 3,
+   "occurrences_revised": 3,
+   "unified": true,
+   "variants": [],
+   "note": ""
+  },
+  {
+   "term": "eclipse",
+   "final": "eclipse",
+   "zh": "",
+   "abbr": "",
+   "locked": true,
+   "source": "run",
+   "first_at": "§Abstract ¶3 s.1",
+   "occurrences_source": 3,
+   "occurrences_revised": 3,
+   "unified": true,
+   "variants": [],
+   "note": ""
+  },
+  {
+   "term": "warm-up transient",
+   "final": "warm-up transient",
+   "zh": "",
+   "abbr": "",
+   "locked": true,
+   "source": "run",
+   "first_at": "§1 Introduction ¶5 s.4",
+   "occurrences_source": 1,
+   "occurrences_revised": 1,
+   "unified": true,
+   "variants": [
+    "warm up transient"
+   ],
+   "note": ""
+  }
+ ],
+ "hedge_changes": [],
+ "uncertainties": [
+  {
+   "kind": "register_inferred",
+   "detail": "文体未在输入中声明，按 journal 处理（依据：未声明文体，按期刊论文处理（register_detected=false））；如不符请指定 register"
+  }
+ ],
+ "evidence": [
+  {
+   "pid": "U0001",
+   "location": "§Adaptive Gain Scheduling for Low-Thrust Orbit Raising ¶1 s.1",
+   "page": null,
+   "section": "Adaptive Gain Scheduling for Low-Thrust Orbit Raising",
+   "kind": "heading",
+   "source_name": "sample_source.md",
+   "chars": 55,
+   "protected_tokens": [],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "4e05f102eadf6f8370d3108a754af900133bb1b0141471d3cd91a0de21add0c1"
+  },
+  {
+   "pid": "U0002",
+   "location": "§Abstract ¶2 s.1",
+   "page": null,
+   "section": "Abstract",
+   "kind": "heading",
+   "source_name": "sample_source.md",
+   "chars": 11,
+   "protected_tokens": [],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "266c21b810ae65751fa70f388a867e94d180e79fd15c69ed54dae7df1d29166b"
+  },
+  {
+   "pid": "U0003",
+   "location": "§Abstract ¶3 s.1",
+   "page": null,
+   "section": "Abstract",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 126,
+   "protected_tokens": [],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "34f7647067a128c5e0f8d34c50fccc40198c2d5149a9384834b3eae13c6744a7"
+  },
+  {
+   "pid": "U0004",
+   "location": "§Abstract ¶3 s.2",
+   "page": null,
+   "section": "Abstract",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 97,
+   "protected_tokens": [],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "941d991470e90863034f754d6f15fa368f5f5c9ff160a5ea33649f3001f06234"
+  },
+  {
+   "pid": "U0005",
+   "location": "§Abstract ¶3 s.3",
+   "page": null,
+   "section": "Abstract",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 101,
+   "protected_tokens": [
+    "42",
+    "12.7 km",
+    "3.4 km"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "2bb9822e4021adde06832ac7f66e33d5601d4c1203798158a93d7c608bc7685d"
+  },
+  {
+   "pid": "U0006",
+   "location": "§Abstract ¶3 s.4",
+   "page": null,
+   "section": "Abstract",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 93,
+   "protected_tokens": [],
+   "hedge_level": 5,
+   "negators": [],
+   "source_sha256": "22130a6d4949ebfd4f9390e45e39bcf80ba0143d7e223936063bb28b18b7a22f"
+  },
+  {
+   "pid": "U0007",
+   "location": "§1 Introduction ¶4 s.1",
+   "page": null,
+   "section": "1 Introduction",
+   "kind": "heading",
+   "source_name": "sample_source.md",
+   "chars": 17,
+   "protected_tokens": [
+    "1"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "18f8b993fceb1a7535f9d0a0f4b58ea721117844a80f48a2844eba5cc8c9a8ef"
+  },
+  {
+   "pid": "U0008",
+   "location": "§1 Introduction ¶5 s.1",
+   "page": null,
+   "section": "1 Introduction",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 73,
+   "protected_tokens": [],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "f1fc33b56db477161c68abc15b5c64f666408227bd91ecd04ee8697e620cdb4f"
+  },
+  {
+   "pid": "U0009",
+   "location": "§1 Introduction ¶5 s.2",
+   "page": null,
+   "section": "1 Introduction",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 92,
+   "protected_tokens": [
+    "8 km",
+    "25 km",
+    "[12,13]"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "f8112add80efe07797645b5e256310403a94a120f01e6f8cc405012952c5d744"
+  },
+  {
+   "pid": "U0010",
+   "location": "§1 Introduction ¶5 s.3",
+   "page": null,
+   "section": "1 Introduction",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 136,
+   "protected_tokens": [
+    "Figure 2"
+   ],
+   "hedge_level": 3,
+   "negators": [],
+   "source_sha256": "45c30ae7514f0a1ef48d20b926469623bd8c3072e854dae36f3283e90a53fae1"
+  },
+  {
+   "pid": "U0011",
+   "location": "§1 Introduction ¶5 s.4",
+   "page": null,
+   "section": "1 Introduction",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 72,
+   "protected_tokens": [],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "80ddf94e7b2205a6911fd8e7fdaebf6cfab1b54ee825b6584b2c5e387250d320"
+  },
+  {
+   "pid": "U0012",
+   "location": "§2 Methods ¶6 s.1",
+   "page": null,
+   "section": "2 Methods",
+   "kind": "heading",
+   "source_name": "sample_source.md",
+   "chars": 12,
+   "protected_tokens": [
+    "2"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "11d8c4aaf073a18c35ba48a9dba921c983ad9b088346810d6b7aa88f73ea79d0"
+  },
+  {
+   "pid": "U0013",
+   "location": "§2 Methods ¶7 s.1",
+   "page": null,
+   "section": "2 Methods",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 107,
+   "protected_tokens": [
+    "42",
+    "9"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "533ee3b89cac5839c75f1035e3d6b4123a9a0a407bcb47748c247d281da75df9"
+  },
+  {
+   "pid": "U0014",
+   "location": "§2 Methods ¶7 s.2",
+   "page": null,
+   "section": "2 Methods",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 57,
+   "protected_tokens": [
+    "12.5 mN",
+    "0.62"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "433199980d5ce1f7591f2da36e3880be475fc3b24e5982c7e99c000b8e3ca928"
+  },
+  {
+   "pid": "U0015",
+   "location": "§2 Methods ¶7 s.3",
+   "page": null,
+   "section": "2 Methods",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 30,
+   "protected_tokens": [
+    "30 s"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "f96795ee4d3886f1a6de7cb1a0262f2ce6d4a234a99b72f3566bb40ab2d0fc14"
+  },
+  {
+   "pid": "U0016",
+   "location": "§2 Methods ¶7 s.4",
+   "page": null,
+   "section": "2 Methods",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 74,
+   "protected_tokens": [],
+   "hedge_level": 0,
+   "negators": [
+    "no"
+   ],
+   "source_sha256": "ea9e00290032966e9ce4bc948842d695a11f2489cff2e5efe437440d89ad1d3f"
+  },
+  {
+   "pid": "U0017",
+   "location": "§3 Results ¶8 s.1",
+   "page": null,
+   "section": "3 Results",
+   "kind": "heading",
+   "source_name": "sample_source.md",
+   "chars": 12,
+   "protected_tokens": [
+    "3"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "6d9388ecac3c5b70b967c4a20399d2c41788cb50181566da5c8a5f7d07a7bd26"
+  },
+  {
+   "pid": "U0018",
+   "location": "§3 Results ¶9 s.1",
+   "page": null,
+   "section": "3 Results",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 54,
+   "protected_tokens": [
+    "12.7 km",
+    "3.4 km",
+    "p < 0.01"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "062ff15a1c4b548d53939bed633dced7cc55ac9e53cea03b68de98260fe2e5af"
+  },
+  {
+   "pid": "U0019",
+   "location": "§3 Results ¶9 s.2",
+   "page": null,
+   "section": "3 Results",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 65,
+   "protected_tokens": [
+    "0.35"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "7fe33460830cabe937215e55d67ba6d57958faed30e71464790d050fc8a7d2b3"
+  },
+  {
+   "pid": "U0020",
+   "location": "§3 Results ¶9 s.3",
+   "page": null,
+   "section": "3 Results",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 67,
+   "protected_tokens": [],
+   "hedge_level": 4,
+   "negators": [
+    "no significant"
+   ],
+   "source_sha256": "6fcb71f43a34ee70b4f37ef97e56af5b2e70922655fdbe44b4c34624ae88b117"
+  },
+  {
+   "pid": "U0021",
+   "location": "§3 Results ¶9 s.4",
+   "page": null,
+   "section": "3 Results",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 37,
+   "protected_tokens": [
+    "Figure 3"
+   ],
+   "hedge_level": 4,
+   "negators": [],
+   "source_sha256": "787d77096037201bbb4646deef296760a6caa90293c1e33c09ee5bb55a06ec30"
+  },
+  {
+   "pid": "U0022",
+   "location": "§4 Discussion ¶10 s.1",
+   "page": null,
+   "section": "4 Discussion",
+   "kind": "heading",
+   "source_name": "sample_source.md",
+   "chars": 15,
+   "protected_tokens": [
+    "4"
+   ],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "7caff61a9efca23ff7b205f0619bdedf9671d0a49484bc7982762298d80bb974"
+  },
+  {
+   "pid": "U0023",
+   "location": "§4 Discussion ¶11 s.1",
+   "page": null,
+   "section": "4 Discussion",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 121,
+   "protected_tokens": [],
+   "hedge_level": 2,
+   "negators": [],
+   "source_sha256": "e70d448b8cafa5b336361e576da1453349081db4525a47f8b7a0374082b5e75d"
+  },
+  {
+   "pid": "U0024",
+   "location": "§4 Discussion ¶11 s.2",
+   "page": null,
+   "section": "4 Discussion",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 97,
+   "protected_tokens": [],
+   "hedge_level": 0,
+   "negators": [],
+   "source_sha256": "61f7a0220fa9bb3d0933893cb519fa5d054ef71907340b64f7fe9e8b8af6f961"
+  },
+  {
+   "pid": "U0025",
+   "location": "§4 Discussion ¶11 s.3",
+   "page": null,
+   "section": "4 Discussion",
+   "kind": "body",
+   "source_name": "sample_source.md",
+   "chars": 92,
+   "protected_tokens": [],
+   "hedge_level": 5,
+   "negators": [],
+   "source_sha256": "2422657f65a68422ece11b16e94bb09c0bfefce0b9aa89840c4a0abf97a0cf2b"
+  }
+ ],
+ "verification": {
+  "status": "success",
+  "counts": {
+   "blocking": 0,
+   "error": 0,
+   "warning": 0,
+   "human_review": 0,
+   "info": 0
+  },
+  "metrics": {
+   "coverage_rate": 1.0,
+   "number_preservation_rate": 1.0,
+   "citation_preservation_rate": 1.0,
+   "xref_preservation_rate": 1.0,
+   "hedge_preservation_rate": 1.0,
+   "negation_preservation_rate": 1.0,
+   "term_consistency_rate": 1.0,
+   "edit_record_completeness": 1.0,
+   "minimal_edit_mean_similarity": 0.9964,
+   "mean_length_ratio": 1.0044,
+   "changed_sentences": 13,
+   "unchanged_sentences": 12,
+   "protected_tokens_checked": 21,
+   "overall": 1.0
+  },
+  "report": "verify_report.md"
+ },
+ "polished_paragraphs": [
+  {
+   "section": "Adaptive Gain Scheduling for Low-Thrust Orbit Raising",
+   "page": null,
+   "kind": "heading",
+   "units": [
+    {
+     "pid": "U0001",
+     "original": "# Adaptive Gain Scheduling for Low-Thrust Orbit Raising",
+     "revised": "# Adaptive Gain Scheduling for Low-Thrust Orbit Raising"
+    }
+   ]
+  },
+  {
+   "section": "Abstract",
+   "page": null,
+   "kind": "heading",
+   "units": [
+    {
+     "pid": "U0002",
+     "original": "## Abstract",
+     "revised": "## Abstract"
+    }
+   ]
+  },
+  {
+   "section": "Abstract",
+   "page": null,
+   "kind": "body",
+   "units": [
+    {
+     "pid": "U0003",
+     "original": "Low-thrust transfers require long burn arcs, and fixed-gain controllers are known to loses accuracy near the eclipse boundary.",
+     "revised": "Low-thrust transfers require long burn arcs, and fixed-gain controllers are known to lose accuracy near the eclipse boundary."
+    },
+    {
+     "pid": "U0004",
+     "original": "We present a scheduling law that adjust the proportional gain as a function of thrust duty cycle.",
+     "revised": "We present a scheduling law that adjusts the proportional gain as a function of thrust duty cycle."
+    },
+    {
+     "pid": "U0005",
+     "original": "Across 42 simulated transfers the schedule reduce the terminal position error from 12.7 km to 3.4 km.",
+     "revised": "Across 42 simulated transfers the schedule reduces the terminal position error from 12.7 km to 3.4 km."
+    },
+    {
+     "pid": "U0006",
+     "original": "These results proves that gain scheduling is necessary for reliable low-thrust orbit raising.",
+     "revised": "These results prove that gain scheduling is necessary for reliable low-thrust orbit raising."
+    }
+   ]
+  },
+  {
+   "section": "1 Introduction",
+   "page": null,
+   "kind": "heading",
+   "units": [
+    {
+     "pid": "U0007",
+     "original": "## 1 Introduction",
+     "revised": "## 1 Introduction"
+    }
+   ]
+  },
+  {
+   "section": "1 Introduction",
+   "page": null,
+   "kind": "body",
+   "units": [
+    {
+     "pid": "U0008",
+     "original": "Electric propulsion is attractive because it offer high specific impulse.",
+     "revised": "Electric propulsion is attractive because it offers high specific impulse."
+    },
+    {
+     "pid": "U0009",
+     "original": "Prior work report terminal errors between 8 km and 25 km for fixed-gain controllers [12,13].",
+     "revised": "Prior work reports terminal errors between 8 km and 25 km for fixed-gain controllers [12,13]."
+    },
+    {
+     "pid": "U0010",
+     "original": "Several authors attribute this spread to duty-cycle variation, however the evidence is only correlated with eclipse duration (Figure 2).",
+     "revised": "Several authors attribute this spread to duty-cycle variation; however, the evidence is only correlated with eclipse duration (Figure 2)."
+    },
+    {
+     "pid": "U0011",
+     "original": "We hypothesize that the dominant term is the thruster warm-up transient.",
+     "revised": "We hypothesize that the dominant term is the thruster warm-up transient."
+    }
+   ]
+  },
+  {
+   "section": "2 Methods",
+   "page": null,
+   "kind": "heading",
+   "units": [
+    {
+     "pid": "U0012",
+     "original": "## 2 Methods",
+     "revised": "## 2 Methods"
+    }
+   ]
+  },
+  {
+   "section": "2 Methods",
+   "page": null,
+   "kind": "body",
+   "units": [
+    {
+     "pid": "U0013",
+     "original": "The controller was tuned on a data set of 42 transfers and validated on a held-out test set of 9 transfers.",
+     "revised": "The controller was tuned on a dataset of 42 transfers and validated on a held-out test set of 9 transfers."
+    },
+    {
+     "pid": "U0014",
+     "original": "Thrust was modelled at 12.5 mN with a duty cycle of 0.62.",
+     "revised": "Thrust was modelled at 12.5 mN with a duty cycle of 0.62."
+    },
+    {
+     "pid": "U0015",
+     "original": "Gain updates occur every 30 s.",
+     "revised": "Gain updates occur every 30 s."
+    },
+    {
+     "pid": "U0016",
+     "original": "The dataset was split so that no orbital regime appear in both partitions.",
+     "revised": "The dataset was split so that no orbital regime appears in both partitions."
+    }
+   ]
+  },
+  {
+   "section": "3 Results",
+   "page": null,
+   "kind": "heading",
+   "units": [
+    {
+     "pid": "U0017",
+     "original": "## 3 Results",
+     "revised": "## 3 Results"
+    }
+   ]
+  },
+  {
+   "section": "3 Results",
+   "page": null,
+   "kind": "body",
+   "units": [
+    {
+     "pid": "U0018",
+     "original": "Terminal error fall from 12.7 km to 3.4 km (p < 0.01).",
+     "revised": "Terminal error falls from 12.7 km to 3.4 km (p < 0.01)."
+    },
+    {
+     "pid": "U0019",
+     "original": "The improvement is largest when the eclipse fraction exceed 0.35.",
+     "revised": "The improvement is largest when the eclipse fraction exceeds 0.35."
+    },
+    {
+     "pid": "U0020",
+     "original": "No significant difference was observed between the two gain bounds.",
+     "revised": "No significant difference was observed between the two gain bounds."
+    },
+    {
+     "pid": "U0021",
+     "original": "Figure 3 show the error distribution.",
+     "revised": "Figure 3 shows the error distribution."
+    }
+   ]
+  },
+  {
+   "section": "4 Discussion",
+   "page": null,
+   "kind": "heading",
+   "units": [
+    {
+     "pid": "U0022",
+     "original": "## 4 Discussion",
+     "revised": "## 4 Discussion"
+    }
+   ]
+  },
+  {
+   "section": "4 Discussion",
+   "page": null,
+   "kind": "body",
+   "units": [
+    {
+     "pid": "U0023",
+     "original": "The schedule may generalise to higher thrust levels, but this remains unclear because only one thrust setting was tested.",
+     "revised": "The schedule may generalise to higher thrust levels, but this remains unclear because only one thrust setting was tested."
+    },
+    {
+     "pid": "U0024",
+     "original": "Because the gain depends on duty cycle, the method cause lower sensitivity to warm-up transients.",
+     "revised": "Because the gain depends on duty cycle, the method causes lower sensitivity to warm-up transients."
+    },
+    {
+     "pid": "U0025",
+     "original": "Further work is needed to establish whether the same law holds for direct-to-orbit missions.",
+     "revised": "Further work is needed to establish whether the same law holds for direct-to-orbit missions."
+    }
+   ]
+  }
+ ],
+ "change_log": [
+  {
+   "step": 1,
+   "action": "extract.py",
+   "result": "解析 25 个句子单元，受保护 token 21 个"
+  },
+  {
+   "step": 2,
+   "action": "glossary.py",
+   "result": "术语表锁定 6 条"
+  },
+  {
+   "step": 3,
+   "action": "逐句最小编辑",
+   "result": "改动 13 句，保留 12 句"
+  },
+  {
+   "step": 4,
+   "action": "verify.py",
+   "result": "status=success, blocking=0, error=0, warning=0"
+  },
+  {
+   "step": 5,
+   "action": "assemble.py",
+   "result": "case_status=success"
+  }
+ ],
+ "stats": {
+  "units": 25,
+  "required": 25,
+  "by_kind": {
+   "heading": 6,
+   "body": 19
+  },
+  "chars": 1713,
+  "words": 282,
+  "protected_tokens": 21,
+  "units_with_hedge": 6,
+  "units_with_negation": 2
+ },
+ "materials": [
+  {
+   "path": "E:\\比赛专用\\polish02\\submission\\examples\\sample_source.md",
+   "name": "sample_source.md",
+   "bytes": 1748,
+   "sha256": "fd159b3a7464d301922288401c6eac138ab9d0015847d7551b903092082ec457",
+   "encoding": "utf-8-sig",
+   "backend": "text",
+   "warnings": []
+  }
+ ],
+ "output_contract": {
+  "declared": {
+   "fields": [
+    {
+     "name": "polished_text",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "edits",
+     "type": "array",
+     "required": true
+    },
+    {
+     "name": "terminology",
+     "type": "array",
+     "required": true
+    },
+    {
+     "name": "hedge_changes",
+     "type": "array",
+     "required": true
+    },
+    {
+     "name": "uncertainties",
+     "type": "array",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": true
+    }
+   ]
+  },
+  "fields": [
+   {
+    "name": "{'name': 'polished_text', 'type': 'string', 'required': True}",
+    "filled": true,
+    "mapped_to": "polished_text",
+    "how": "fuzzy",
+    "type": null,
+    "required": true
+   },
+   {
+    "name": "{'name': 'edits', 'type': 'array', 'required': True}",
+    "filled": true,
+    "mapped_to": "edits",
+    "how": "fuzzy",
+    "type": null,
+    "required": true
+   },
+   {
+    "name": "{'name': 'terminology', 'type': 'array', 'required': True}",
+    "filled": true,
+    "mapped_to": "terminology",
+    "how": "fuzzy",
+    "type": null,
+    "required": true
+   },
+   {
+    "name": "{'name': 'hedge_changes', 'type': 'array', 'required': True}",
+    "filled": true,
+    "mapped_to": "edits",
+    "how": "fuzzy",
+    "type": null,
+    "required": true
+   },
+   {
+    "name": "{'name': 'uncertainties', 'type': 'array', 'required': True}",
+    "filled": true,
+    "mapped_to": "uncertainties",
+    "how": "fuzzy",
+    "type": null,
+    "required": true
+   },
+   {
+    "name": "{'name': 'status', 'type': 'string', 'required': True}",
+    "filled": true,
+    "mapped_to": "status",
+    "how": "fuzzy",
+    "type": null,
+    "required": true
+   }
+  ],
+  "unmapped_fields": [],
+  "satisfied": true,
+  "mapping_rule": "精确名 → 别名 → 整词模糊；映射不上的字段不填假内容"
+ },
+ "limits": [
+  "本 Skill 只做语言层编辑，不判断研究内容是否正确，也不改结论。",
+  "限定强度按词表序数判定，不解析句法辖域；human_review 项需人工确认。",
+  "机器核验证明保真与覆盖，不证明文采；是否「像同行写的」需人工判断。",
+  "未联网核验 DOI/作者/年份；材料之外的事实一律不新增。"
+ ],
+ "environment": {
+  "python": "3.11.9",
+  "skill_version": "1.0.0",
+  "generated_at": "2026-11-28T10:51:35+08:00",
+  "network": "none（脚本不联网、不调用模型 API）"
+ }
+}

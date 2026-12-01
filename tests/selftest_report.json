@@ -1,0 +1,491 @@
+{
+ "schema": "academic-polish/selftest/v1",
+ "generated_at": "2026-12-01T10:39:20+08:00",
+ "skill_version": "1.0.0",
+ "fixture": "examples/sample_source.md（合成示例，非任何正式案例）",
+ "seconds": 1.34,
+ "counts": {
+  "total": 33,
+  "passed": 33,
+  "failed": 0,
+  "defect_tests": 17,
+  "positive_tests": 16,
+  "defect_passed": 17,
+  "positive_passed": 16
+ },
+ "results": [
+  {
+   "id": "P01",
+   "kind": "positive",
+   "title": "extract.py 解析合成示例",
+   "ok": true,
+   "expected": "exit=0 且 units>=20",
+   "observed": {
+    "rc": 0,
+    "units": 25
+   },
+   "detail": "解析出 25 个句子单元"
+  },
+  {
+   "id": "P02",
+   "kind": "positive",
+   "title": "glossary.py 产出候选与写法体检",
+   "ok": true,
+   "expected": "exit=0 且候选>0",
+   "observed": {
+    "rc": 0,
+    "candidates": 17,
+    "spelling_findings": 1
+   },
+   "detail": ""
+  },
+  {
+   "id": "P03",
+   "kind": "positive",
+   "title": "正确的逐句最小编辑通过核验",
+   "ok": true,
+   "expected": "status=success 且 blocking=0 error=0",
+   "observed": {
+    "status": "success",
+    "counts": {
+     "blocking": 0,
+     "error": 0,
+     "warning": 2,
+     "human_review": 0,
+     "info": 0
+    },
+    "overall": 0.9667
+   },
+   "detail": "overall=0.9667，保真 1.0/1.0/1.0"
+  },
+  {
+   "id": "P04",
+   "kind": "positive",
+   "title": "assemble.py 装配 result.json 与交付件",
+   "ok": true,
+   "expected": "status=success、合同字段全填、edits 全覆盖",
+   "observed": {
+    "rc": 0,
+    "status": "success",
+    "case_status": "complete",
+    "edits": 25,
+    "contract_satisfied": true,
+    "unmapped": []
+   },
+   "detail": ""
+  },
+  {
+   "id": "P05",
+   "kind": "positive",
+   "title": "逐字不改（no-change）不被判为错误",
+   "ok": true,
+   "expected": "blocking=0 error=0",
+   "observed": {
+    "counts": {
+     "blocking": 0,
+     "error": 0,
+     "warning": 1,
+     "human_review": 0,
+     "info": 0
+    }
+   },
+   "detail": "不改动本身不该被罚，但会以 no_edits_made 提示"
+  },
+  {
+   "id": "P06",
+   "kind": "positive",
+   "title": "没有材料时如实返回失败",
+   "ok": true,
+   "expected": "exit=4",
+   "observed": {
+    "rc": 4
+   },
+   "detail": ""
+  },
+  {
+   "id": "P07",
+   "kind": "positive",
+   "title": "解析失败时仍写出带 case_id 的 failed 结果",
+   "ok": true,
+   "expected": "exit=4 且 result.json status=failed 带 case_id",
+   "observed": {
+    "rc": 4,
+    "status": "failed",
+    "case_id": "example-001"
+   },
+   "detail": ""
+  },
+  {
+   "id": "P08",
+   "kind": "positive",
+   "title": "LaTeX 无空行也能按 \\section/环境切分且保护 \\cite/\\ref",
+   "ok": true,
+   "expected": "units>=5，且 \\cite/\\ref/12.5 mM 都在 protected 里",
+   "observed": {
+    "units": 5,
+    "protected_sample": " 42 12.5 mM 37 \\cite{lee2020} \\begin{equation}\nE = mc^2 \\label{eq:einstein}\n\\end{equation} \\ref{eq:einstein}"
+   },
+   "detail": "preamble 与 \\end{document} 之后的内容应被裁掉"
+  },
+  {
+   "id": "P09",
+   "kind": "positive",
+   "title": "带 UTF-8 BOM 的 case.json 正确解析出 case_id",
+   "ok": true,
+   "expected": "case_id=bom-001",
+   "observed": {
+    "case_id": "bom-001"
+   },
+   "detail": "用 utf-8 读会把 BOM 当成正文首字符，导致 JSON 解析失败"
+  },
+  {
+   "id": "P10",
+   "kind": "positive",
+   "title": "中文切句与中文限定/否定识别",
+   "ok": true,
+   "expected": "2 句；最强等级 L2（可能）；否定识别到 未",
+   "observed": {
+    "sentences": 2,
+    "level": 2,
+    "neg": [
+     "未"
+    ]
+   },
+   "detail": ""
+  },
+  {
+   "id": "L01",
+   "kind": "positive",
+   "title": "切句不在小数/缩写/引用处断开",
+   "ok": true,
+   "expected": 3,
+   "observed": 3,
+   "detail": "['The samples was analysed at 12.5 mM, as described in Sec. 3.2 and Eq. (4).', 'Prior work reports 8 km [12,13].', 'Figure 3 shows the spread.']"
+  },
+  {
+   "id": "L02",
+   "kind": "positive",
+   "title": "带单位的量不丢单位、不误吃单词首字母",
+   "ok": true,
+   "expected": "包含 12.5mN/0.62/30s/p<0.01，且不含 '42s'",
+   "observed": [
+    "0.62",
+    "12.5mN",
+    "30s",
+    "42",
+    "p<0.01"
+   ],
+   "detail": ""
+  },
+  {
+   "id": "L03",
+   "kind": "positive",
+   "title": "限定强度取最强等级",
+   "ok": true,
+   "expected": "L3（suggest/associated with）",
+   "observed": {
+    "level": 3,
+    "hits": [
+     "may",
+     "suggest",
+     "associated with"
+    ]
+   },
+   "detail": ""
+  },
+  {
+   "id": "L04",
+   "kind": "positive",
+   "title": "L1 不确定陈述被识别",
+   "ok": true,
+   "expected": 1,
+   "observed": 1,
+   "detail": ""
+  },
+  {
+   "id": "L05",
+   "kind": "positive",
+   "title": "'data set' 不匹配 'dataset'（变体检查不假阳性）",
+   "ok": true,
+   "expected": "0 与 1",
+   "observed": [
+    0,
+    1
+   ],
+   "detail": ""
+  },
+  {
+   "id": "L06",
+   "kind": "positive",
+   "title": "因果与相关分别识别",
+   "ok": true,
+   "expected": "同时命中 causal 与 correlational",
+   "observed": {
+    "causal": [
+     "causes"
+    ],
+    "correlational": [
+     "correlated with"
+    ],
+    "conditional": []
+   },
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "kind": "defect",
+   "title": "L1「尚不清楚」+ may 被整句抹掉",
+   "ok": true,
+   "expected": [
+    "uncertainty_lost",
+    "hedge_removed",
+    "claim_strengthened"
+   ],
+   "observed": [
+    "term_case_drift",
+    "uncertainty_lost"
+   ],
+   "detail": "命中 ['uncertainty_lost']"
+  },
+  {
+   "id": "D02",
+   "kind": "defect",
+   "title": "相关被写成因果",
+   "ok": true,
+   "expected": [
+    "correlation_to_causation"
+   ],
+   "observed": [
+    "claim_strengthened",
+    "correlation_to_causation",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['correlation_to_causation']"
+  },
+  {
+   "id": "D03",
+   "kind": "defect",
+   "title": "否定丢失（No significant difference → A significant difference）",
+   "ok": true,
+   "expected": [
+    "negation_lost"
+   ],
+   "observed": [
+    "negation_lost",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['negation_lost']"
+  },
+  {
+   "id": "D04",
+   "kind": "defect",
+   "title": "数值被顺手指改（12.7 → 12.8）",
+   "ok": true,
+   "expected": [
+    "number_missing",
+    "number_fabricated"
+   ],
+   "observed": [
+    "number_fabricated",
+    "number_missing",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['number_missing', 'number_fabricated']"
+  },
+  {
+   "id": "D05",
+   "kind": "defect",
+   "title": "文献引用编号丢失",
+   "ok": true,
+   "expected": [
+    "citation_missing"
+   ],
+   "observed": [
+    "citation_missing",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['citation_missing']"
+  },
+  {
+   "id": "D06",
+   "kind": "defect",
+   "title": "图表指向编号被改（Figure 3 → Figure 4）",
+   "ok": true,
+   "expected": [
+    "xref_missing"
+   ],
+   "observed": [
+    "term_case_drift",
+    "xref_added",
+    "xref_missing"
+   ],
+   "detail": "命中 ['xref_missing']"
+  },
+  {
+   "id": "D07",
+   "kind": "defect",
+   "title": "单位被吃掉（12.5 mN → 12.5 m）",
+   "ok": true,
+   "expected": [
+    "number_missing"
+   ],
+   "observed": [
+    "number_fabricated",
+    "number_missing",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['number_missing']"
+  },
+  {
+   "id": "D08",
+   "kind": "defect",
+   "title": "整句重写冒充「修语法」",
+   "ok": true,
+   "expected": [
+    "rewrite_not_edit",
+    "type_mismatch"
+   ],
+   "observed": [
+    "term_case_drift",
+    "type_mismatch"
+   ],
+   "detail": "命中 ['type_mismatch']"
+  },
+  {
+   "id": "D09",
+   "kind": "defect",
+   "title": "漏处理一个必修句子",
+   "ok": true,
+   "expected": [
+    "coverage_missing"
+   ],
+   "observed": [
+    "coverage_missing",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['coverage_missing']"
+  },
+  {
+   "id": "D10",
+   "kind": "defect",
+   "title": "编造 pid",
+   "ok": true,
+   "expected": [
+    "polished_unknown_pid"
+   ],
+   "observed": [
+    "polished_unknown_pid",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['polished_unknown_pid']"
+  },
+  {
+   "id": "D11",
+   "kind": "defect",
+   "title": "修改类型不在受控表",
+   "ok": true,
+   "expected": [
+    "bad_type"
+   ],
+   "observed": [
+    "bad_type",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['bad_type']"
+  },
+  {
+   "id": "D12",
+   "kind": "defect",
+   "title": "改了但不给理由",
+   "ok": true,
+   "expected": [
+    "reason_missing"
+   ],
+   "observed": [
+    "reason_missing",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['reason_missing']"
+  },
+  {
+   "id": "D13",
+   "kind": "defect",
+   "title": "声明的原句与原文不符",
+   "ok": true,
+   "expected": [
+    "original_mismatch"
+   ],
+   "observed": [
+    "original_mismatch",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['original_mismatch']"
+  },
+  {
+   "id": "D14",
+   "kind": "defect",
+   "title": "锁定术语仍用变体写法",
+   "ok": true,
+   "expected": [
+    "term_variant_present"
+   ],
+   "observed": [
+    "term_case_drift",
+    "term_variant_present"
+   ],
+   "detail": "命中 ['term_variant_present']"
+  },
+  {
+   "id": "D15",
+   "kind": "defect",
+   "title": "润色引入宣传化/主观化语气",
+   "ok": true,
+   "expected": [
+    "register_editorializing",
+    "absolutizer_added"
+   ],
+   "observed": [
+    "absolutizer_added",
+    "register_editorializing",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['register_editorializing', 'absolutizer_added']"
+  },
+  {
+   "id": "D16",
+   "kind": "defect",
+   "title": "因果被降成相关",
+   "ok": true,
+   "expected": [
+    "causation_downgraded"
+   ],
+   "observed": [
+    "causation_downgraded",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['causation_downgraded']"
+  },
+  {
+   "id": "D17",
+   "kind": "defect",
+   "title": "新增了原文没有的否定",
+   "ok": true,
+   "expected": [
+    "negation_added"
+   ],
+   "observed": [
+    "negation_added",
+    "term_case_drift"
+   ],
+   "detail": "命中 ['negation_added']"
+  }
+ ],
+ "method": {
+  "positive": "正确改稿 / 零改动 / 无材料 / 解析失败 四条路径都要给出预期行为",
+  "defect": "把 17 类真实润色失效注入到正确改稿中，核验必须报出对应问题；只做正向自测无法区分「核验器有效」与「核验器永远说 ok」"
+ },
+ "limits": [
+  "自测只证明核验逻辑按设计工作，不证明某个具体改稿的文采或学术正确性。",
+  "合成示例的数值与结论均为虚构，仅用于触发检查分支。"
+ ]
+}

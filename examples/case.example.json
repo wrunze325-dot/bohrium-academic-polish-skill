@@ -1,0 +1,16 @@
+{
+  "case_id": "example-001",
+  "register": "journal",
+  "language": "en",
+  "task": "Polish the manuscript for submission to a journal: fix grammar and usage errors with minimal edits, unify terminology and spelling, and keep every number, unit, citation, figure reference and hedged claim exactly as the authors wrote it. Return the polished full text plus a sentence-level change ledger.",
+  "output_contract": {
+    "fields": [
+      {"name": "polished_text", "type": "string", "required": true},
+      {"name": "edits", "type": "array", "required": true},
+      {"name": "terminology", "type": "array", "required": true},
+      {"name": "hedge_changes", "type": "array", "required": true},
+      {"name": "uncertainties", "type": "array", "required": true},
+      {"name": "status", "type": "string", "required": true}
+    ]
+  }
+}

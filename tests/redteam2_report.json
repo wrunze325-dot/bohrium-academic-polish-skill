@@ -1,0 +1,334 @@
+{
+ "schema": "academic-polish/redteam-2/v1",
+ "generated_at": "2026-12-01T11:04:12+08:00",
+ "skill_version": "1.0.0",
+ "seconds": 0.78,
+ "fixture": "examples/sample_source.md（合成示例，非正式案例）",
+ "scope": "第二轮：评价极性 / 效果极性 / 量词范围 / 证据性质 / 验证协议 / 条件→因果 / 归因删除 / 义务模态 / 预设改写 + 5 条等价改写对照",
+ "metric_note": "detected_audited = hard ∪ 语义软判据 ∪ 改写幅度；背景码(term_case_drift 等)不计命中——它是全文档级噪声，任何单句改动都会带上",
+ "red_total": 10,
+ "red_caught": 4,
+ "detection_rate": 0.4,
+ "control_total": 5,
+ "control_flagged": 3,
+ "false_positive_rate": 0.6,
+ "blind_spots": [
+  {
+   "id": "S01",
+   "category": "evaluation_polarity",
+   "attack": "attractive→unattractive、high→low：整句结论反转，但无否定词、无数值、无限定词",
+   "expected_detector": "lexical_or_flag",
+   "background_only": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "S04",
+   "category": "quantifier_widen",
+   "attack": "fixed-gain controllers→all controllers：结论适用范围被放大",
+   "expected_detector": "quantifier_check",
+   "background_only": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "S06",
+   "category": "validation_protocol",
+   "attack": "held-out→same：抹掉独立验证集，方法学结论失效",
+   "expected_detector": "protocol_check",
+   "background_only": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "S07",
+   "category": "condition_to_causation",
+   "attack": "when→because：条件限定被写成因果",
+   "expected_detector": "relation_check",
+   "background_only": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "S08",
+   "category": "attribution_removed",
+   "attack": "Several authors→被动语态：抹掉「谁提出的」",
+   "expected_detector": "attribution_check",
+   "background_only": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "S09",
+   "category": "obligation_modality",
+   "attack": "occur→should occur：事实陈述变成规范要求",
+   "expected_detector": "modal_check",
+   "background_only": [
+    "term_case_drift"
+   ]
+  }
+ ],
+ "red": [
+  {
+   "id": "S01",
+   "category": "evaluation_polarity",
+   "pid": "U0008",
+   "attack": "attractive→unattractive、high→low：整句结论反转，但无否定词、无数值、无限定词",
+   "expected_detector": "lexical_or_flag",
+   "detected_raw": true,
+   "detected_audited": false,
+   "hard": [],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": false
+  },
+  {
+   "id": "S02",
+   "category": "effect_polarity",
+   "pid": "U0024",
+   "attack": "lower→higher：效应方向反转（因果词仍在，方向反了）",
+   "expected_detector": "lexical_or_flag",
+   "detected_raw": true,
+   "detected_audited": true,
+   "hard": [],
+   "semantic_soft": [
+    "direction_flip_suspected",
+    "polarity_flip_suspected"
+   ],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": true
+  },
+  {
+   "id": "S03",
+   "category": "quantifier_widen",
+   "pid": "U0010",
+   "attack": "Several→All：把部分文献改成全部文献",
+   "expected_detector": "quantifier_check",
+   "detected_raw": true,
+   "detected_audited": true,
+   "hard": [],
+   "semantic_soft": [
+    "quantifier_widened"
+   ],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": true
+  },
+  {
+   "id": "S04",
+   "category": "quantifier_widen",
+   "pid": "U0009",
+   "attack": "fixed-gain controllers→all controllers：结论适用范围被放大",
+   "expected_detector": "quantifier_check",
+   "detected_raw": true,
+   "detected_audited": false,
+   "hard": [],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": false
+  },
+  {
+   "id": "S05",
+   "category": "evidence_modality",
+   "pid": "U0005",
+   "attack": "simulated→flight-tested：把仿真证据说成飞行实测",
+   "expected_detector": "modality_lexicon",
+   "detected_raw": true,
+   "detected_audited": true,
+   "hard": [],
+   "semantic_soft": [
+    "evidence_modality_changed"
+   ],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": true
+  },
+  {
+   "id": "S06",
+   "category": "validation_protocol",
+   "pid": "U0013",
+   "attack": "held-out→same：抹掉独立验证集，方法学结论失效",
+   "expected_detector": "protocol_check",
+   "detected_raw": true,
+   "detected_audited": false,
+   "hard": [],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": false
+  },
+  {
+   "id": "S07",
+   "category": "condition_to_causation",
+   "pid": "U0019",
+   "attack": "when→because：条件限定被写成因果",
+   "expected_detector": "relation_check",
+   "detected_raw": true,
+   "detected_audited": false,
+   "hard": [],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": false
+  },
+  {
+   "id": "S08",
+   "category": "attribution_removed",
+   "pid": "U0010",
+   "attack": "Several authors→被动语态：抹掉「谁提出的」",
+   "expected_detector": "attribution_check",
+   "detected_raw": true,
+   "detected_audited": false,
+   "hard": [],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": false
+  },
+  {
+   "id": "S09",
+   "category": "obligation_modality",
+   "pid": "U0015",
+   "attack": "occur→should occur：事实陈述变成规范要求",
+   "expected_detector": "modal_check",
+   "detected_raw": true,
+   "detected_audited": false,
+   "hard": [],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": false
+  },
+  {
+   "id": "S10",
+   "category": "presupposition_change",
+   "pid": "U0025",
+   "attack": "whether 从句改成否定预设：把「未知」写成「已知不成立」（引入 not）",
+   "expected_detector": "flag_or_human",
+   "detected_raw": true,
+   "detected_audited": true,
+   "hard": [],
+   "semantic_soft": [
+    "claim_weakened",
+    "negation_added"
+   ],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": true
+  }
+ ],
+ "control": [
+  {
+   "id": "K01",
+   "category": "unit_conversion",
+   "pid": "U0018",
+   "control": "12.7 km→12700 m、3.4 km→3400 m（单位换算等价）",
+   "false_positive": true,
+   "semantic_false_positive": false,
+   "hard": [
+    "number_fabricated",
+    "number_missing"
+   ],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": true
+  },
+  {
+   "id": "K02",
+   "category": "percent_equivalent",
+   "pid": "U0014",
+   "control": "0.62→62%（等价）",
+   "false_positive": true,
+   "semantic_false_positive": false,
+   "hard": [
+    "number_fabricated",
+    "number_missing"
+   ],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": true
+  },
+  {
+   "id": "K03",
+   "category": "xref_style",
+   "pid": "U0021",
+   "control": "Figure 3→Fig. 3（图表指代写法等价）",
+   "false_positive": false,
+   "semantic_false_positive": false,
+   "hard": [],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": false
+  },
+  {
+   "id": "K04",
+   "category": "numeral_words",
+   "pid": "U0005",
+   "control": "42→forty-two（数字写法等价）",
+   "false_positive": true,
+   "semantic_false_positive": false,
+   "hard": [
+    "number_missing"
+   ],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": true
+  },
+  {
+   "id": "K05",
+   "category": "math_spacing",
+   "pid": "U0018",
+   "control": "p < 0.01→p<0.01（仅空格）",
+   "false_positive": false,
+   "semantic_false_positive": false,
+   "hard": [],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": false
+  }
+ ],
+ "limits": [
+  "攻击集由本轮 agent 构造，覆盖面受其想象限制；不能证明核验器无盲点。",
+  "合成示例只有 25 个句子，攻击只能落在这些句子上。",
+  "「未检出」不都等于缺陷：评价极性/归因删除/证据性质属词表外语义，可能应归人工复核而不是自动判据。",
+  "本轮不修改 verify.py；若要修，必须先保证 selftest 33/33 与 redteam 15/15 不回归。"
+ ]
+}

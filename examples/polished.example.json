@@ -1,0 +1,32 @@
+{
+  "schema": "academic-polish/polished/v1",
+  "target_language": "en",
+  "note": "ILLUSTRATIVE EXAMPLE, not a result for any official case. Minimal-edit revision of examples/sample_source.md. Every sentence appears here, including the untouched ones, so the ledger proves what was deliberately left alone.",
+  "polished": [
+    {"pid": "U0001", "revised": "# Adaptive Gain Scheduling for Low-Thrust Orbit Raising", "type": "no-change", "reason": "标题无硬错误，按最小编辑原则不动"},
+    {"pid": "U0002", "revised": "## Abstract", "type": "no-change", "reason": "章节标题，无需改动"},
+    {"pid": "U0003", "revised": "Low-thrust transfers require long burn arcs, and fixed-gain controllers are known to lose accuracy near the eclipse boundary.", "type": "grammar", "reason": "be known to 后接动词原形，loses 改为 lose（主谓一致/动词形式）"},
+    {"pid": "U0004", "revised": "We present a scheduling law that adjusts the proportional gain as a function of thrust duty cycle.", "type": "grammar", "reason": "关系从句主语 a scheduling law 为单数，adjust 改为 adjusts"},
+    {"pid": "U0005", "revised": "Across 42 simulated transfers the schedule reduces the terminal position error from 12.7 km to 3.4 km.", "type": "grammar", "reason": "主语 the schedule 单数，reduce 改为 reduces；数值与单位未动"},
+    {"pid": "U0006", "revised": "These results prove that gain scheduling is necessary for reliable low-thrust orbit raising.", "type": "grammar", "reason": "These results 复数，proves 改为 prove。作者原句的 necessary（强断言）保持不变，未做任何弱化"},
+    {"pid": "U0007", "revised": "## 1 Introduction", "type": "no-change", "reason": "章节标题，无需改动"},
+    {"pid": "U0008", "revised": "Electric propulsion is attractive because it offers high specific impulse.", "type": "grammar", "reason": "主语 it 单数，offer 改为 offers"},
+    {"pid": "U0009", "revised": "Prior work reports terminal errors between 8 km and 25 km for fixed-gain controllers [12,13].", "type": "grammar", "reason": "Prior work 这里指文献集合，作单数，report 改为 reports；引用编号 [12,13] 原样保留"},
+    {"pid": "U0010", "revised": "Several authors attribute this spread to duty-cycle variation; however, the evidence is only correlated with eclipse duration (Figure 2).", "type": "format", "reason": "两个独立句用逗号连接（comma splice），改为分号并补 however 后的逗号；correlated 与 only 原样保留，未升级为因果"},
+    {"pid": "U0011", "revised": "We hypothesize that the dominant term is the thruster warm-up transient.", "type": "no-change", "reason": "hypothesize 已是恰当的学术限定，句子无硬错误"},
+    {"pid": "U0012", "revised": "## 2 Methods", "type": "no-change", "reason": "章节标题，无需改动"},
+    {"pid": "U0013", "revised": "The controller was tuned on a dataset of 42 transfers and validated on a held-out test set of 9 transfers.", "type": "terminology", "reason": "全文统一为 dataset（第 2 节下文写作 The dataset），消除 data set / dataset 混用；数值未动"},
+    {"pid": "U0014", "revised": "Thrust was modelled at 12.5 mN with a duty cycle of 0.62.", "type": "no-change", "reason": "modelled 为英式拼写，与全文一致，不改；数值与单位原样"},
+    {"pid": "U0015", "revised": "Gain updates occur every 30 s.", "type": "no-change", "reason": "句子无硬错误"},
+    {"pid": "U0016", "revised": "The dataset was split so that no orbital regime appears in both partitions.", "type": "grammar", "reason": "no orbital regime 视作单数主语，appear 改为 appears；否定词 no 保留"},
+    {"pid": "U0017", "revised": "## 3 Results", "type": "no-change", "reason": "章节标题，无需改动"},
+    {"pid": "U0018", "revised": "Terminal error falls from 12.7 km to 3.4 km (p < 0.01).", "type": "grammar", "reason": "主语 Terminal error 单数，fall 改为 falls；12.7 km、3.4 km、p < 0.01 原样保留"},
+    {"pid": "U0019", "revised": "The improvement is largest when the eclipse fraction exceeds 0.35.", "type": "grammar", "reason": "主语 the eclipse fraction 单数，exceed 改为 exceeds；数值 0.35 未动"},
+    {"pid": "U0020", "revised": "No significant difference was observed between the two gain bounds.", "type": "no-change", "reason": "否定性结论完整（No significant difference），句法正确，不动——此类句子最容易被润色误改"},
+    {"pid": "U0021", "revised": "Figure 3 shows the error distribution.", "type": "grammar", "reason": "主语 Figure 3 单数，show 改为 shows；图表编号未动"},
+    {"pid": "U0022", "revised": "## 4 Discussion", "type": "no-change", "reason": "章节标题，无需改动"},
+    {"pid": "U0023", "revised": "The schedule may generalise to higher thrust levels, but this remains unclear because only one thrust setting was tested.", "type": "no-change", "reason": "may 与 remains unclear 是作者对推广性的限定，属于必须守恒的主张强度，不改"},
+    {"pid": "U0024", "revised": "Because the gain depends on duty cycle, the method causes lower sensitivity to warm-up transients.", "type": "grammar", "reason": "主语 the method 单数，cause 改为 causes；因果表述属原文所有，未加强也未削弱"},
+    {"pid": "U0025", "revised": "Further work is needed to establish whether the same law holds for direct-to-orbit missions.", "type": "no-change", "reason": "句子无硬错误；establish whether 表达的是待检验状态，不改"}
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "academic-polish/claim_links/v1",
+  "version": "1.0.0",
+  "purpose": "Separates three things polishing routinely muddles: correlation, causation, and conditionality. Also carries comparison-direction words so a swapped direction (higher -> lower) is mechanically visible.",
+  "provenance": "Hand-built marker lists for this Skill, from the standard correlation/causation and necessity/sufficiency distinctions. Not a corpus statistic.",
+  "match_rule": "ASCII entries match on letter boundaries with flexible whitespace; CJK entries match as plain substrings; longest match wins.",
+  "causal": {
+    "gloss": "Asserts that X produces Y. Requires the source to have said so, or a design that licenses it (intervention / randomised assignment).",
+    "en": [
+      "cause", "causes", "caused", "causing", "lead to", "leads to", "led to", "leading to",
+      "result in", "results in", "resulted in", "resulting in",
+      "due to", "because of", "owing to", "drives", "drive", "drove", "induced", "induces",
+      "gives rise to", "give rise to", "attributable to", "account for", "accounts for",
+      "therefore", "hence", "thus", "consequently", "as a result"
+    ],
+    "zh": [
+      "导致", "引起", "造成", "致使", "归因于", "因为", "由于",
+      "从而", "因此", "使得", "促使", "引发", "带来", "所以"
+    ]
+  },
+  "correlational": {
+    "gloss": "Asserts co-variation only. Must not be upgraded to causal by polishing.",
+    "en": [
+      "associated with", "association", "correlated with", "correlation", "correlate",
+      "related to", "relationship between", "linked to", "link between",
+      "co-occurs", "co-occur", "accompanied by", "coincides with", "covaries with",
+      "inversely related", "positively related"
+    ],
+    "zh": [
+      "相关", "关联", "伴随", "同步变化", "正相关", "负相关", "有关", "相联系"
+    ]
+  },
+  "conditional": {
+    "gloss": "Carries the scope limit. Losing a conditional turns a bounded claim into an unbounded one.",
+    "en": [
+      "only if", "only when", "unless", "provided that", "provided", "given that",
+      "under the condition", "conditional on", "in the case of", "in cases where",
+      "as long as", "subject to", "except when", "if and only if", "at most", "at least",
+      "up to", "no more than", "not exceeding"
+    ],
+    "zh": [
+      "只有", "除非", "仅在", "在…条件下", "前提是", "若", "如果", "当且仅当",
+      "至多", "至少", "不超过", "不少于", "在…情况下", "限定于"
+    ]
+  },
+  "direction": {
+    "gloss": "Comparison-direction vocabulary. A net transfer from the increase group to the decrease group (or vice versa) on a changed sentence is reported as a possible direction flip and requires human confirmation; the checker never decides the science.",
+    "increase": {
+      "en": ["increase", "increases", "increased", "increasing", "rise", "rises", "rose", "rising", "higher", "more", "greater", "larger", "longer", "faster", "augment", "enhance", "enhanced", "improve", "improved", "improvement", "elevated", "upregulated", "boost"],
+      "zh": ["增加", "升高", "提高", "上升", "更高", "更多", "更大", "增强", "改善", "上调", "促进", "提升"]
+    },
+    "decrease": {
+      "en": ["decrease", "decreases", "decreased", "decreasing", "fall", "falls", "fell", "falling", "lower", "less", "fewer", "smaller", "shorter", "slower", "reduce", "reduced", "reduction", "decline", "declined", "diminish", "diminished", "attenuate", "attenuated", "downregulated", "suppress", "suppressed", "impair", "impaired"],
+      "zh": ["减少", "降低", "下降", "更低", "更少", "更小", "减弱", "下降", "抑制", "下调", "削弱", "损害", "降低"]
+    }
+  },
+  "rules": [
+    "C1 Source correlational + revision causal = correlation_to_causation, error. This is the single most damaging polish defect because it changes what the study showed.",
+    "C2 Source causal + revision correlational = causation_downgraded, warning: it may be a defensible correction, but it is a semantic change and must be recorded.",
+    "C3 Losing a conditional marker present in the source is conditional_removed, error: the scope of the claim just widened.",
+    "C4 A net direction transfer on a changed sentence (increase-group count down while decrease-group count up, or the reverse) is direction_flip_suspected, warning -> human review. The checker does not attempt to parse what is being compared.",
+    "C5 Discourse connectives (therefore/thus/hence/因此/从而) count as causal markers: inserting one into a merely sequential sentence manufactures a causal claim."
+  ]
+}

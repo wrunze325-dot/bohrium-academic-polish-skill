@@ -1,0 +1,104 @@
+{
+  "schema": "academic-polish/change_types/v1",
+  "version": "1.0.0",
+  "purpose": "Closed vocabulary for the 'type' field of every edit record. A closed list is what makes the ledger auditable: a reviewer can count how many grammar fixes a pass made, and can see at a glance whether a pass 'fixed' things by instead re-registering the prose.",
+  "provenance": "Taxonomy written for this Skill. The examples are illustrative constructions, not quotations from any paper.",
+  "rules": [
+    "T1 Exactly one primary type per edit record; optional secondary types go in 'also'.",
+    "T2 'no-change' is reserved for sentences the pass read and deliberately left alone. It carries a reason too, because 'I did not touch it' is also a decision.",
+    "T3 A record whose type is grammar/usage/format but whose edit distance is very large is reported as type_mismatch: the label says local fix, the diff says rewrite.",
+    "T4 Format-only edits that touch a number must state '仅格式，未改数值' in the reason."
+  ],
+  "types": [
+    {
+      "code": "grammar",
+      "zh": "语法/句法",
+      "en": "grammar",
+      "definition": "A rule-level error in the target language: agreement, tense/aspect, article, preposition, number, modifier attachment, sentence boundary.",
+      "subtypes": ["subject_verb_agreement", "tense", "article", "preposition", "number_agreement", "dangling_modifier", "run_on", "sentence_fragment", "pronoun_reference", "parallelism", "comparative_form", "countability"],
+      "detect_hint": "A native reader marks it wrong rather than merely clumsy.",
+      "examples": [
+        {"bad": "The samples was analysed twice.", "good": "The samples were analysed twice.", "why": "subject-verb agreement", "mark": "illustrative"},
+        {"bad": "Comparing the two groups, the difference was significant.", "good": "When the two groups were compared, the difference was significant.", "why": "dangling modifier", "mark": "illustrative"}
+      ]
+    },
+    {
+      "code": "usage",
+      "zh": "用词/搭配",
+      "en": "usage",
+      "definition": "The grammar is fine but the word is wrong, mis-collocated, or the wrong part of speech for the slot.",
+      "subtypes": ["collocation", "wrong_word", "word_form", "redundancy", "preposition_collocation", "false_friend", "countable_form"],
+      "detect_hint": "A corpus would show that native writers of this genre do not put these words together.",
+      "examples": [
+        {"bad": "make an experiment", "good": "conduct an experiment", "why": "collocation", "mark": "illustrative"},
+        {"bad": "The result is very perfect.", "good": "The result is close to the theoretical optimum.", "why": "gradable adjective with an absolute", "mark": "illustrative"}
+      ]
+    },
+    {
+      "code": "register",
+      "zh": "语气/语域",
+      "en": "register",
+      "definition": "The sentence is grammatical but belongs to another genre: colloquial, promotional, absolutist, or wrong person/voice for the declared register.",
+      "subtypes": ["colloquial", "promotional", "absolutist", "person_misuse", "overclaim_connective", "informal_contraction", "rhetorical_question", "editorializing"],
+      "detect_hint": "It would look out of place next to the rest of the journal, thesis or proposal.",
+      "examples": [
+        {"bad": "Our method is a huge step forward.", "good": "The method improves the reported metric by 1.3 points over the strongest baseline.", "why": "promotional -> quantified", "mark": "illustrative"},
+        {"bad": "Obviously, the effect is real.", "good": "The effect is consistent across the three seeds tested.", "why": "absolutist -> evidenced", "mark": "illustrative"}
+      ]
+    },
+    {
+      "code": "terminology",
+      "zh": "术语统一",
+      "en": "terminology",
+      "definition": "The same concept is written two ways, or an abbreviation is introduced twice / never expanded, or capitalisation and hyphenation drift.",
+      "subtypes": ["term_drift", "abbreviation_first_use", "abbreviation_redefined", "capitalisation", "hyphenation", "uk_us_spelling", "synonym_drift"],
+      "detect_hint": "A reader cannot tell whether two spellings mean two things.",
+      "examples": [
+        {"bad": "binding affinity ... binding capacity ... affinity", "good": "binding affinity (all three occurrences)", "why": "same quantity, three names", "mark": "illustrative"},
+        {"bad": "convolutional neural network ... CNN ... convolutional network", "good": "convolutional neural network (CNN) at first use, CNN thereafter", "why": "abbreviation first-use rule", "mark": "illustrative"}
+      ]
+    },
+    {
+      "code": "clarity",
+      "zh": "清晰度",
+      "en": "clarity",
+      "definition": "Nothing is wrong, but the sentence is hard to parse: over-long, over-nominalised, ambiguous attachment, buried main clause, information in the wrong order.",
+      "subtypes": ["long_sentence_split", "over_nominalization", "ambiguity", "information_order", "nested_clause", "empty_opening"],
+      "detect_hint": "You have to read it twice, and the second reading changes what you thought the subject was.",
+      "examples": [
+        {"bad": "The implementation of the evaluation of the model was performed by us.", "good": "We evaluated the model.", "why": "over-nominalisation", "mark": "illustrative"}
+      ]
+    },
+    {
+      "code": "cohesion",
+      "zh": "衔接",
+      "en": "cohesion",
+      "definition": "The sentence is fine alone but does not connect: missing or misleading connective, referent introduced before its antecedent, paragraph order.",
+      "subtypes": ["missing_transition", "wrong_connective", "referent_order", "paragraph_order", "repetition"],
+      "detect_hint": "The logic word in use is not the logic the data supports (a sequential 'then' relabelled 'therefore').",
+      "examples": [
+        {"bad": "The loss fell. Therefore we changed the split.", "good": "The loss fell after the split was changed.", "why": "sequence turned into cause", "mark": "illustrative"}
+      ]
+    },
+    {
+      "code": "format",
+      "zh": "格式/标点",
+      "en": "format",
+      "definition": "Punctuation, spacing, citation style, number formatting, unit spacing. Never changes the value.",
+      "subtypes": ["punctuation", "spacing", "citation_format", "number_format", "unit_spacing", "quotation_marks", "heading_level", "markdown_syntax"],
+      "detect_hint": "A copy-editor would fix it without asking the author anything.",
+      "examples": [
+        {"bad": "accuracy 92.4 % and 3,2 mmol", "good": "accuracy 92.4% and 3.2 mmol", "why": "unit space and decimal comma", "mark": "illustrative"}
+      ]
+    },
+    {
+      "code": "no-change",
+      "zh": "无改动",
+      "en": "no change",
+      "definition": "Read, judged acceptable for the declared register, left byte-identical. Requires a reason like any other record.",
+      "subtypes": [],
+      "detect_hint": "revised == original after whitespace normalisation.",
+      "examples": []
+    }
+  ]
+}

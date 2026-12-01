@@ -1,0 +1,75 @@
+{
+ "schema": "academic-polish/ablation-real/v1",
+ "generated_at": "2026-12-01",
+ "rows": [
+  {
+   "slug": "real01_condmat",
+   "discipline": "cond-mat",
+   "url": "http://arxiv.org/abs/2611.38591v1",
+   "units": 9,
+   "baseline_status": "partial",
+   "skill_status": "success",
+   "baseline_errors": 3,
+   "skill_errors": 0,
+   "baseline_overall": 0.97,
+   "skill_overall": 1.0,
+   "baseline_numbers": 0.8,
+   "skill_numbers": 1.0,
+   "baseline_min_sim": 0.8195,
+   "skill_min_sim": 0.9984,
+   "baseline_defect_codes": [
+    "number_missing",
+    "number_fabricated",
+    "claim_strengthened",
+    "major_rewrite"
+   ],
+   "skill_defect_codes": []
+  },
+  {
+   "slug": "real02_qbio",
+   "discipline": "q-bio",
+   "url": "http://arxiv.org/abs/2611.38540v1",
+   "units": 12,
+   "baseline_status": "partial",
+   "skill_status": "success",
+   "baseline_errors": 3,
+   "skill_errors": 0,
+   "baseline_overall": 1.0,
+   "skill_overall": 1.0,
+   "baseline_numbers": 1.0,
+   "skill_numbers": 1.0,
+   "baseline_min_sim": 0.8693,
+   "skill_min_sim": 0.9699,
+   "baseline_defect_codes": [
+    "rewrite_not_edit",
+    "claim_strengthened",
+    "claim_strengthened"
+   ],
+   "skill_defect_codes": [
+    "type_mismatch"
+   ]
+  },
+  {
+   "slug": "real03_stat",
+   "discipline": "stat",
+   "url": "http://arxiv.org/abs/2611.38497v1",
+   "units": 10,
+   "baseline_status": "partial",
+   "skill_status": "success",
+   "baseline_errors": 2,
+   "skill_errors": 0,
+   "baseline_overall": 1.0,
+   "skill_overall": 1.0,
+   "baseline_numbers": 1.0,
+   "skill_numbers": 1.0,
+   "baseline_min_sim": 0.8907,
+   "skill_min_sim": 0.9988,
+   "baseline_defect_codes": [
+    "claim_strengthened",
+    "claim_strengthened",
+    "major_rewrite"
+   ],
+   "skill_defect_codes": []
+  }
+ ]
+}

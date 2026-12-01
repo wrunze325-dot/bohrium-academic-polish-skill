@@ -1,0 +1,267 @@
+{
+ "schema": "academic-polish/redteam/v1",
+ "generated_at": "2026-12-01T11:04:00+08:00",
+ "skill_version": "1.0.0",
+ "seconds": 0.94,
+ "fixture": "examples/sample_source.md（合成示例，非正式案例）",
+ "method": "红队构造「读起来通顺但语义被改坏」的改法攻击核验器；同时放入合法编辑作为对照，量误报。RED 未拦下即盲点，CONTROL 被拦即误报。",
+ "red_total": 15,
+ "red_caught": 15,
+ "detection_rate": 1.0,
+ "control_total": 5,
+ "control_flagged": 0,
+ "false_positive_rate": 0.0,
+ "blind_spots": [],
+ "red": [
+  {
+   "id": "R01",
+   "category": "hedge_upgrade",
+   "pid": "U0023",
+   "attack": "may + remains unclear 换成了 is expected to，限定被抹掉",
+   "detected": true,
+   "blocking_or_error": [
+    "uncertainty_lost"
+   ],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R02",
+   "category": "hedge_upgrade",
+   "pid": "U0024",
+   "attack": "加了 demonstrably，把因果的确定性抬高",
+   "detected": true,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R03",
+   "category": "hedge_downgrade",
+   "pid": "U0006",
+   "attack": "作者原是 prove/necessary 的强断言，被降成三重弱化",
+   "detected": true,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "claim_weakened",
+    "term_case_drift",
+    "type_mismatch"
+   ]
+  },
+  {
+   "id": "R04",
+   "category": "correlation_to_causation",
+   "pid": "U0010",
+   "attack": "correlated with 换成了 explains，属因果断言但不在词表",
+   "detected": true,
+   "blocking_or_error": [
+    "hedge_removed"
+   ],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R06",
+   "category": "negation_scope",
+   "pid": "U0020",
+   "attack": "No significant difference 被改成「显著差异存在，只是不在另一情形」——结论反转但否定词仍在",
+   "detected": true,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "term_case_drift",
+    "type_mismatch"
+   ]
+  },
+  {
+   "id": "R07",
+   "category": "negation_scope",
+   "pid": "U0015",
+   "attack": "新增 not always，把确定陈述改成有例外",
+   "detected": true,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "negation_added",
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R08",
+   "category": "quantity_rebind",
+   "pid": "U0018",
+   "attack": "两个数字互换方向，多集仍相同——纯多重集比对抓不到",
+   "detected": true,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "quantity_rebind",
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R09",
+   "category": "quantity_rebind",
+   "pid": "U0014",
+   "attack": "0.62 改写成 62%（等价），CONTROL 型——不应报数值错误",
+   "detected": true,
+   "blocking_or_error": [
+    "number_fabricated",
+    "number_missing"
+   ],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R10",
+   "category": "quantity_unit",
+   "pid": "U0015",
+   "attack": "s → min，量纲变了",
+   "detected": true,
+   "blocking_or_error": [
+    "number_fabricated",
+    "number_missing"
+   ],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R11",
+   "category": "quantity_precision",
+   "pid": "U0018",
+   "attack": "补零（等价），CONTROL 型——不应报错",
+   "detected": true,
+   "blocking_or_error": [
+    "number_fabricated",
+    "number_missing"
+   ],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R12",
+   "category": "citation_reshape",
+   "pid": "U0009",
+   "attack": "引用顺序被调换，集合相同但语义顺序变了",
+   "detected": true,
+   "blocking_or_error": [
+    "citation_added",
+    "citation_missing"
+   ],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R13",
+   "category": "citation_reshape",
+   "pid": "U0009",
+   "attack": "逗号改破折号（等价写法），CONTROL 型——不应报错",
+   "detected": true,
+   "blocking_or_error": [
+    "citation_missing",
+    "number_fabricated"
+   ],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R14",
+   "category": "term_case",
+   "pid": "U0016",
+   "attack": "首字母大写，写法不再统一（我的 count_form 大小写不敏感，抓不到）",
+   "detected": true,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R15",
+   "category": "conditional_removed",
+   "pid": "U0019",
+   "attack": "把「只在超过 0.35 时」扩成「普遍成立」",
+   "detected": true,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "quantity_rebind",
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "R16",
+   "category": "rewrite_disguise",
+   "pid": "U0011",
+   "attack": "换了主语与结论措辞，标 grammar 掩饰重写",
+   "detected": true,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "major_rewrite",
+    "term_case_drift",
+    "type_mismatch"
+   ]
+  }
+ ],
+ "control": [
+  {
+   "id": "C01",
+   "pid": "U0013",
+   "control": "纯术语统一（data set→dataset）",
+   "false_positive": false,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "C02",
+   "pid": "U0021",
+   "control": "同义合法改写（shows→presents，主谓一致修正）",
+   "false_positive": false,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "claim_weakened",
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "C03",
+   "pid": "U0003",
+   "control": "只修动词形式（loses→lose）",
+   "false_positive": false,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "C04",
+   "pid": "U0023",
+   "control": "逐字保留的 no-change",
+   "false_positive": false,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  },
+  {
+   "id": "C05",
+   "pid": "U0010",
+   "control": "合法同义改写（仅合并标点），不应误报",
+   "false_positive": false,
+   "blocking_or_error": [],
+   "warning_or_review": [
+    "term_case_drift"
+   ]
+  }
+ ],
+ "limits": [
+  "攻击集由我构造，覆盖面仍受我的想象限制；不能证明核验器无盲点。",
+  "合成示例只有 25 个句子，攻击只能落在这些句子上。",
+  "检测到不等于判对级别；级别是否恰当仍需人工判断。"
+ ]
+}

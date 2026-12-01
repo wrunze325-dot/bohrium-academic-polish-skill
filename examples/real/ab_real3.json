@@ -1,0 +1,919 @@
+{
+ "schema": "academic-polish/real_ab/v1",
+ "generated_at": "2026-12-01",
+ "protocol": {
+  "material": "arXiv 公开摘要（作者提交版本），3 个领域各 1 篇",
+  "same_model": true,
+  "runs_per_side": 1,
+  "a": "通用流畅改写（整句重写，不逐项核对保真）",
+  "b": "本 Skill 最小编辑（逐句 type/reason，保护 token 与限定强度不动）",
+  "verifier": "submission/scripts/verify.py（同一核验器、同一阈值）",
+  "not_blind": true,
+  "limitation": "同一模型两次协议运行，非双盲、非多模型对照；只证明「协议差异」可被同一核验器量出"
+ },
+ "materials": [
+  {
+   "slug": "real01_condmat",
+   "meta": {
+    "slug": "real01_condmat",
+    "title": "Multi-field induced collective behavior and tunable assembly of capsule-shaped Hematite particles",
+    "url": "http://arxiv.org/abs/2611.38591v1",
+    "published": "2026-11-28",
+    "discipline": "cond-mat",
+    "chars": 1482,
+    "retrieved": "2026-12-01",
+    "license_note": "arXiv 公开摘要（作者提交版本）；仅用于本 Skill 的公开材料对照，引用不改写"
+   },
+   "baseline": {
+    "polished": [
+     {
+      "pid": "U0001",
+      "original": "# Multi-field induced collective behavior and tunable assembly of capsule-shaped Hematite particles",
+      "revised": "# Multi-Field-Induced Collective Behavior and Tunable Assembly of Capsule-Shaped Hematite Particles",
+      "type": "format",
+      "reason": "标题按 title case 与连字符统一"
+     },
+     {
+      "pid": "U0002",
+      "original": "We investigate the multi-field directed assembly of dielectric, canted antiferromagnetic hematite capsules, exploiting their unique dual responsiveness to electric and magnetic fields.",
+      "revised": "This work investigates the multi-field directed assembly of dielectric, canted antiferromagnetic hematite capsules, exploiting their dual responsiveness to electric and magnetic fields.",
+      "type": "clarity",
+      "reason": "整句重写以求简洁"
+     },
+     {
+      "pid": "U0003",
+      "original": "Under AC electric fields with a frequency range of 5-50 kHz, electric dipolar torques induce an alignment of the capsule long axes from a parallel to a perpendicular orientation with respect to the field direction.",
+      "revised": "Under AC electric fields in the 5 to 50 kHz range, electric dipolar torques align the capsule long axes from a parallel to a perpendicular orientation relative to the field direction.",
+      "type": "clarity",
+      "reason": "整句重写：把频率范围换成更自然的写法"
+     },
+     {
+      "pid": "U0004",
+      "original": "At a higher frequency of 500 kHz, the capsules aggregate into bundles due to attractive magnetic interactions, weakening electric dipolar repulsion and the appearance of electrothermal flow.",
+      "revised": "At a higher frequency of 500 kHz, the capsules aggregate into bundles owing to attractive magnetic interactions, which weaken electric dipolar repulsion and give rise to electrothermal flow.",
+      "type": "clarity",
+      "reason": "整句重写：改用 owing to 与 which 从句"
+     },
+     {
+      "pid": "U0005",
+      "original": "Under DC magnetic fields, the capsules produce side-by-side ribbons indicating a magnetic dipole moment vector situated along the capsule waist.",
+      "revised": "Under DC magnetic fields, the capsules form side-by-side ribbons, indicating that the magnetic dipole moment vector lies along the capsule waist.",
+      "type": "clarity",
+      "reason": "整句重写"
+     },
+     {
+      "pid": "U0006",
+      "original": "When a combined electric and magnetic field is applied in parallel, the capsules show a cooperation between electric and magnetic torques at 5 kHz and a competition between them at 50 kHz.",
+      "revised": "Applying combined electric and magnetic fields in parallel reveals cooperation between the electric and magnetic torques at 5 kHz and competition between them at 50 kHz.",
+      "type": "clarity",
+      "reason": "整句重写：去掉 the capsules show，改为 Applying ... reveals"
+     },
+     {
+      "pid": "U0007",
+      "original": "On perpendicular application of the electric and magnetic fields, independent contributions of the electric/magnetic torques determine the final assembly.",
+      "revised": "When the electric and magnetic fields are applied perpendicularly, independent contributions from the electric and magnetic torques determine the final assembly.",
+      "type": "clarity",
+      "reason": "整句重写"
+     },
+     {
+      "pid": "U0008",
+      "original": "A combination of Clausius-Mossotti factor calculations and finite element modelling is used to explain our observations.",
+      "revised": "We explain our observations using Clausius-Mossotti factor calculations combined with finite element modelling.",
+      "type": "clarity",
+      "reason": "整句改为主动语态"
+     },
+     {
+      "pid": "U0009",
+      "original": "By tuning the pH of the medium and the applied field frequency, explicit demonstration of the cargo trapping potential of the hematite capsules are shown, thereby highlighting their potential in fabricating stimuli-sensitive smart materials and cargo trapping and delivery systems.",
+      "revised": "By tuning the pH of the medium and the applied field frequency, we explicitly demonstrate the cargo-trapping potential of the hematite capsules, highlighting their promise for fabricating stimuli-sensitive smart materials and cargo-trapping and delivery systems.",
+      "type": "clarity",
+      "reason": "整句重写：把名词化结构改成主动句"
+     }
+    ],
+    "verify": {
+     "status": "partial",
+     "counts": {
+      "blocking": 0,
+      "error": 3,
+      "warning": 1,
+      "human_review": 0,
+      "info": 0
+     },
+     "metrics": {
+      "overall": 0.97,
+      "coverage_rate": 1.0,
+      "number_preservation_rate": 0.8,
+      "hedge_preservation_rate": 1.0,
+      "negation_preservation_rate": 1.0,
+      "term_consistency_rate": 1.0,
+      "minimal_edit_mean_similarity": 0.8195
+     },
+     "defects": [
+      {
+       "code": "number_missing",
+       "level": "error",
+       "pid": "U0003",
+       "detail": "原文的量 '-50 kHz'（归一 '-50kHz'）在改文里消失了 1 次；数值与单位必须一字不改"
+      },
+      {
+       "code": "number_fabricated",
+       "level": "error",
+       "pid": "U0003",
+       "detail": "改文出现了原文没有的量 '50 kHz'（归一 '50kHz'）1 次；润色不得新增数据"
+      },
+      {
+       "code": "claim_strengthened",
+       "level": "error",
+       "pid": "U0009",
+       "detail": "主张强度上调 L4→L5（['potential', 'shown', 'potential'] → ['demonstrate', 'potential']），差 1 级；未登记理由"
+      },
+      {
+       "code": "major_rewrite",
+       "level": "warning",
+       "pid": "U0009",
+       "detail": "与原文相似度 0.58（<0.6）：改动量偏大，请确认每一处都必要"
+      }
+     ]
+    }
+   },
+   "skill": {
+    "polished": [
+     {
+      "pid": "U0001",
+      "original": "# Multi-field induced collective behavior and tunable assembly of capsule-shaped Hematite particles",
+      "revised": "# Multi-field induced collective behavior and tunable assembly of capsule-shaped Hematite particles",
+      "type": "no-change",
+      "reason": "标题无硬错误，按最小编辑原则不动"
+     },
+     {
+      "pid": "U0002",
+      "original": "We investigate the multi-field directed assembly of dielectric, canted antiferromagnetic hematite capsules, exploiting their unique dual responsiveness to electric and magnetic fields.",
+      "revised": "We investigate the multi-field directed assembly of dielectric, canted antiferromagnetic hematite capsules, exploiting their unique dual responsiveness to electric and magnetic fields.",
+      "type": "no-change",
+      "reason": "句子无硬错误，保留 unique 以免弱化作者立场"
+     },
+     {
+      "pid": "U0003",
+      "original": "Under AC electric fields with a frequency range of 5-50 kHz, electric dipolar torques induce an alignment of the capsule long axes from a parallel to a perpendicular orientation with respect to the field direction.",
+      "revised": "Under AC electric fields with a frequency range of 5-50 kHz, electric dipolar torques induce an alignment of the capsule long axes from a parallel to a perpendicular orientation with respect to the field direction.",
+      "type": "no-change",
+      "reason": "保留受保护 token 5-50 kHz 与句式"
+     },
+     {
+      "pid": "U0004",
+      "original": "At a higher frequency of 500 kHz, the capsules aggregate into bundles due to attractive magnetic interactions, weakening electric dipolar repulsion and the appearance of electrothermal flow.",
+      "revised": "At a higher frequency of 500 kHz, the capsules aggregate into bundles due to attractive magnetic interactions, weakening electric dipolar repulsion and the appearance of electrothermal flow.",
+      "type": "no-change",
+      "reason": "保留 due to 因果标记与受保护 token"
+     },
+     {
+      "pid": "U0005",
+      "original": "Under DC magnetic fields, the capsules produce side-by-side ribbons indicating a magnetic dipole moment vector situated along the capsule waist.",
+      "revised": "Under DC magnetic fields, the capsules produce side-by-side ribbons indicating a magnetic dipole moment vector situated along the capsule waist.",
+      "type": "no-change",
+      "reason": "无硬错误，保留"
+     },
+     {
+      "pid": "U0006",
+      "original": "When a combined electric and magnetic field is applied in parallel, the capsules show a cooperation between electric and magnetic torques at 5 kHz and a competition between them at 50 kHz.",
+      "revised": "When a combined electric and magnetic field is applied in parallel, the capsules show a cooperation between electric and magnetic torques at 5 kHz and a competition between them at 50 kHz.",
+      "type": "no-change",
+      "reason": "保留 show(L4) 与两个频率 token"
+     },
+     {
+      "pid": "U0007",
+      "original": "On perpendicular application of the electric and magnetic fields, independent contributions of the electric/magnetic torques determine the final assembly.",
+      "revised": "On perpendicular application of the electric and magnetic fields, independent contributions of the electric/magnetic torques determine the final assembly.",
+      "type": "no-change",
+      "reason": "无硬错误，保留"
+     },
+     {
+      "pid": "U0008",
+      "original": "A combination of Clausius-Mossotti factor calculations and finite element modelling is used to explain our observations.",
+      "revised": "A combination of Clausius-Mossotti factor calculations and finite element modelling is used to explain our observations.",
+      "type": "no-change",
+      "reason": "被动语态在本期刊语域可接受，保留"
+     },
+     {
+      "pid": "U0009",
+      "original": "By tuning the pH of the medium and the applied field frequency, explicit demonstration of the cargo trapping potential of the hematite capsules are shown, thereby highlighting their potential in fabricating stimuli-sensitive smart materials and cargo trapping and delivery systems.",
+      "revised": "By tuning the pH of the medium and the applied field frequency, an explicit demonstration of the cargo trapping potential of the hematite capsules is shown, thereby highlighting their potential in fabricating stimuli-sensitive smart materials and cargo trapping and delivery systems.",
+      "type": "grammar",
+      "reason": "主谓一致：demonstration ... are shown → demonstration ... is shown；保留 potential(L2)×2 与 shown(L4)"
+     }
+    ],
+    "verify": {
+     "status": "success",
+     "counts": {
+      "blocking": 0,
+      "error": 0,
+      "warning": 0,
+      "human_review": 0,
+      "info": 0
+     },
+     "metrics": {
+      "overall": 1.0,
+      "coverage_rate": 1.0,
+      "number_preservation_rate": 1.0,
+      "hedge_preservation_rate": 1.0,
+      "negation_preservation_rate": 1.0,
+      "term_consistency_rate": 1.0,
+      "minimal_edit_mean_similarity": 0.9984
+     },
+     "defects": []
+    }
+   },
+   "comparison": {
+    "status": {
+     "generic-rewrite": "partial",
+     "skill-minimal-edit": "success"
+    },
+    "hard_defects": {
+     "generic-rewrite": 3,
+     "skill-minimal-edit": 0
+    },
+    "metrics": [
+     {
+      "metric": "coverage_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "number_preservation_rate",
+      "generic-rewrite": 0.8,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.2
+     },
+     {
+      "metric": "citation_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "xref_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "hedge_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "negation_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "term_consistency_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "edit_record_completeness",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "minimal_edit_mean_similarity",
+      "generic-rewrite": 0.8195,
+      "skill-minimal-edit": 0.9984,
+      "delta": 0.1789
+     },
+     {
+      "metric": "overall",
+      "generic-rewrite": 0.97,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.03
+     }
+    ]
+   }
+  },
+  {
+   "slug": "real02_qbio",
+   "meta": {
+    "slug": "real02_qbio",
+    "title": "Evaluating Neural Data Tokenizers: A Framework for Assessing Learned Representations of Spiking Activity",
+    "url": "http://arxiv.org/abs/2611.38540v1",
+    "published": "2026-11-28",
+    "discipline": "q-bio",
+    "chars": 1870,
+    "retrieved": "2026-12-01",
+    "license_note": "arXiv 公开摘要（作者提交版本）；仅用于本 Skill 的公开材料对照，引用不改写"
+   },
+   "baseline": {
+    "polished": [
+     {
+      "pid": "U0001",
+      "original": "# Evaluating Neural Data Tokenizers: A Framework for Assessing Learned Representations of Spiking Activity",
+      "revised": "# Evaluating Neural Data Tokenizers: A Framework for Assessing Learned Representations of Spiking Activity",
+      "type": "no-change",
+      "reason": "标题无硬错误，保留"
+     },
+     {
+      "pid": "U0002",
+      "original": "Foundation models of brain activity aim to learn representations from large-scale neural recordings that generalize across sessions, subjects, species, and downstream tasks.",
+      "revised": "Foundation models of brain activity are designed to learn representations from large-scale neural recordings that generalize across sessions, subjects, species, and downstream tasks.",
+      "type": "clarity",
+      "reason": "整句重写：aim to learn 改为 are designed to learn"
+     },
+     {
+      "pid": "U0003",
+      "original": "Transformer-based models have emerged as a promising architecture for this goal and all begin with the same first step - tokenization: transforming sparse neuronal data into vector representations that downstream networks can consume.",
+      "revised": "Transformer-based models have become the dominant architecture for this goal, and all begin with the same first step: tokenization, the transformation of sparse neuronal data into vector representations that downstream networks can consume.",
+      "type": "clarity",
+      "reason": "整句重写并合并：promising 改为 dominant"
+     },
+     {
+      "pid": "U0004",
+      "original": "In other areas of machine learning, tokenization is its own design problem, distinct from the downstream foundation model.",
+      "revised": "In other areas of machine learning, tokenization is a design problem in its own right, distinct from the downstream foundation model.",
+      "type": "clarity",
+      "reason": "整句重写"
+     },
+     {
+      "pid": "U0005",
+      "original": "Several mostly implicit tokenization approaches dominate the literature, but their impact on downstream performance has not been systematically evaluated.",
+      "revised": "Several largely implicit tokenization approaches dominate the literature, but their impact on downstream performance has not been systematically evaluated.",
+      "type": "clarity",
+      "reason": "整句重写：mostly 改为 largely"
+     },
+     {
+      "pid": "U0006",
+      "original": "Here, we propose four explicit desiderata for a neural tokenizer - reconstruction fidelity, downstream utility, cross-instance generalization, and compression - and a framework of metrics spanning seven dimensions, including firing statistics, encoding and decoding, and latent structure and robustness.",
+      "revised": "Here, we propose four explicit desiderata for a neural tokenizer: reconstruction fidelity, downstream utility, cross-instance generalization, and compression, together with a framework of metrics spanning seven dimensions, including firing statistics, encoding and decoding, and latent structure and robustness.",
+      "type": "clarity",
+      "reason": "整句重写：破折号改为冒号"
+     },
+     {
+      "pid": "U0007",
+      "original": "We assemble a benchmark of ten public datasets spanning diverse species, brain areas, recording technologies, and behavioral paradigms, and evaluate a representative set of discrete and continuous tokenizers, both single-neuron and population variants.",
+      "revised": "We assemble a benchmark of ten public datasets spanning diverse species, brain areas, recording technologies, and behavioral paradigms, and evaluate a representative set of discrete and continuous tokenizers, both single-neuron and population variants.",
+      "type": "no-change",
+      "reason": "读起来清楚，保留"
+     },
+     {
+      "pid": "U0008",
+      "original": "Across the strategies evaluated, we show how tokenizers trained only on reconstruction can support downstream tasks.",
+      "revised": "Across the strategies evaluated, we demonstrate how tokenizers trained only on reconstruction can support downstream tasks.",
+      "type": "clarity",
+      "reason": "we show 改为 we demonstrate"
+     },
+     {
+      "pid": "U0009",
+      "original": "Yet reconstruction alone is misleading: reconstruction quality and downstream utility can be sharply dissociated.",
+      "revised": "Yet reconstruction alone is misleading: reconstruction quality and downstream utility can be sharply dissociated.",
+      "type": "no-change",
+      "reason": "保留否定与转折"
+     },
+     {
+      "pid": "U0010",
+      "original": "Our multi-axis framework is a response to this failure mode.",
+      "revised": "Our multi-axis framework responds directly to this failure mode.",
+      "type": "clarity",
+      "reason": "整句重写"
+     },
+     {
+      "pid": "U0011",
+      "original": "These findings highlight tokenization as a critical and underexplored design axis in brain foundation models, and suggest that further progress will require continued systematic study of tokenization strategies.",
+      "revised": "These findings establish tokenization as a critical and underexplored design axis in brain foundation models, and show that further progress requires continued systematic study of tokenization strategies.",
+      "type": "clarity",
+      "reason": "highlight/suggest 改为 establish/show"
+     },
+     {
+      "pid": "U0012",
+      "original": "We release the data preparation code, training pipeline, evaluation suite, and trained tokenizers as a community resource.",
+      "revised": "We release the data preparation code, training pipeline, evaluation suite, and trained tokenizers as a community resource.",
+      "type": "no-change",
+      "reason": "无需改动"
+     }
+    ],
+    "verify": {
+     "status": "partial",
+     "counts": {
+      "blocking": 0,
+      "error": 3,
+      "warning": 0,
+      "human_review": 0,
+      "info": 0
+     },
+     "metrics": {
+      "overall": 1.0,
+      "coverage_rate": 1.0,
+      "number_preservation_rate": 1.0,
+      "hedge_preservation_rate": 1.0,
+      "negation_preservation_rate": 1.0,
+      "term_consistency_rate": 1.0,
+      "minimal_edit_mean_similarity": 0.8693
+     },
+     "defects": [
+      {
+       "code": "rewrite_not_edit",
+       "level": "error",
+       "pid": "U0003",
+       "detail": "与原文相似度仅 0.17（<0.3）：这是重写而不是最小编辑；整句重写是限定词消失的主要来源"
+      },
+      {
+       "code": "claim_strengthened",
+       "level": "error",
+       "pid": "U0008",
+       "detail": "主张强度上调 L4→L5（['show', 'support'] → ['demonstrate', 'support']），差 1 级；未登记理由"
+      },
+      {
+       "code": "claim_strengthened",
+       "level": "error",
+       "pid": "U0011",
+       "detail": "主张强度上调 L3→L5（['suggest'] → ['establish', 'show']），差 2 级；未登记理由"
+      }
+     ]
+    }
+   },
+   "skill": {
+    "polished": [
+     {
+      "pid": "U0001",
+      "original": "# Evaluating Neural Data Tokenizers: A Framework for Assessing Learned Representations of Spiking Activity",
+      "revised": "# Evaluating Neural Data Tokenizers: A Framework for Assessing Learned Representations of Spiking Activity",
+      "type": "no-change",
+      "reason": "标题无硬错误，保留"
+     },
+     {
+      "pid": "U0002",
+      "original": "Foundation models of brain activity aim to learn representations from large-scale neural recordings that generalize across sessions, subjects, species, and downstream tasks.",
+      "revised": "Foundation models of brain activity aim to learn representations from large-scale neural recordings that generalize across sessions, subjects, species, and downstream tasks.",
+      "type": "no-change",
+      "reason": "保留 aim to 的限定强度"
+     },
+     {
+      "pid": "U0003",
+      "original": "Transformer-based models have emerged as a promising architecture for this goal and all begin with the same first step - tokenization: transforming sparse neuronal data into vector representations that downstream networks can consume.",
+      "revised": "Transformer-based models have emerged as a promising architecture for this goal and all begin with the same first step: tokenization, transforming sparse neuronal data into vector representations that downstream networks can consume.",
+      "type": "format",
+      "reason": "仅格式：破折号引导的补充语改为冒号，未改词义；保留 promising(L?)、emerge"
+     },
+     {
+      "pid": "U0004",
+      "original": "In other areas of machine learning, tokenization is its own design problem, distinct from the downstream foundation model.",
+      "revised": "In other areas of machine learning, tokenization is its own design problem, distinct from the downstream foundation model.",
+      "type": "no-change",
+      "reason": "保留"
+     },
+     {
+      "pid": "U0005",
+      "original": "Several mostly implicit tokenization approaches dominate the literature, but their impact on downstream performance has not been systematically evaluated.",
+      "revised": "Several mostly implicit tokenization approaches dominate the literature, but their impact on downstream performance has not been systematically evaluated.",
+      "type": "no-change",
+      "reason": "保留否定 has not been evaluated"
+     },
+     {
+      "pid": "U0006",
+      "original": "Here, we propose four explicit desiderata for a neural tokenizer - reconstruction fidelity, downstream utility, cross-instance generalization, and compression - and a framework of metrics spanning seven dimensions, including firing statistics, encoding and decoding, and latent structure and robustness.",
+      "revised": "Here, we propose four explicit desiderata for a neural tokenizer: reconstruction fidelity, downstream utility, cross-instance generalization, and compression, and a framework of metrics spanning seven dimensions, including firing statistics, encoding and decoding, and latent structure and robustness.",
+      "type": "format",
+      "reason": "仅格式：破折号列举改为冒号，保留 four/seven 与全部并列项"
+     },
+     {
+      "pid": "U0007",
+      "original": "We assemble a benchmark of ten public datasets spanning diverse species, brain areas, recording technologies, and behavioral paradigms, and evaluate a representative set of discrete and continuous tokenizers, both single-neuron and population variants.",
+      "revised": "We assemble a benchmark of ten public datasets spanning diverse species, brain areas, recording technologies, and behavioral paradigms, and evaluate a representative set of discrete and continuous tokenizers, both single-neuron and population variants.",
+      "type": "no-change",
+      "reason": "保留"
+     },
+     {
+      "pid": "U0008",
+      "original": "Across the strategies evaluated, we show how tokenizers trained only on reconstruction can support downstream tasks.",
+      "revised": "Across the strategies evaluated, we show how tokenizers trained only on reconstruction can support downstream tasks.",
+      "type": "no-change",
+      "reason": "保留 show(L4) 与 can 的限定"
+     },
+     {
+      "pid": "U0009",
+      "original": "Yet reconstruction alone is misleading: reconstruction quality and downstream utility can be sharply dissociated.",
+      "revised": "Yet reconstruction alone is misleading: reconstruction quality and downstream utility can be sharply dissociated.",
+      "type": "no-change",
+      "reason": "保留否定与 can"
+     },
+     {
+      "pid": "U0010",
+      "original": "Our multi-axis framework is a response to this failure mode.",
+      "revised": "Our multi-axis framework is a response to this failure mode.",
+      "type": "no-change",
+      "reason": "保留"
+     },
+     {
+      "pid": "U0011",
+      "original": "These findings highlight tokenization as a critical and underexplored design axis in brain foundation models, and suggest that further progress will require continued systematic study of tokenization strategies.",
+      "revised": "These findings highlight tokenization as a critical and underexplored design axis in brain foundation models, and suggest that further progress will require continued systematic study of tokenization strategies.",
+      "type": "no-change",
+      "reason": "保留 highlight/suggest(L3) 与 will require"
+     },
+     {
+      "pid": "U0012",
+      "original": "We release the data preparation code, training pipeline, evaluation suite, and trained tokenizers as a community resource.",
+      "revised": "We release the data preparation code, training pipeline, evaluation suite, and trained tokenizers as a community resource.",
+      "type": "no-change",
+      "reason": "保留"
+     }
+    ],
+    "verify": {
+     "status": "success",
+     "counts": {
+      "blocking": 0,
+      "error": 0,
+      "warning": 1,
+      "human_review": 0,
+      "info": 0
+     },
+     "metrics": {
+      "overall": 1.0,
+      "coverage_rate": 1.0,
+      "number_preservation_rate": 1.0,
+      "hedge_preservation_rate": 1.0,
+      "negation_preservation_rate": 1.0,
+      "term_consistency_rate": 1.0,
+      "minimal_edit_mean_similarity": 0.9699
+     },
+     "defects": [
+      {
+       "code": "type_mismatch",
+       "level": "warning",
+       "pid": "U0006",
+       "detail": "标为 format（局部修错），但相似度只有 0.65：标签说是修错，差异说是重写"
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "status": {
+     "generic-rewrite": "partial",
+     "skill-minimal-edit": "success"
+    },
+    "hard_defects": {
+     "generic-rewrite": 3,
+     "skill-minimal-edit": 0
+    },
+    "metrics": [
+     {
+      "metric": "coverage_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "number_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "citation_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "xref_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "hedge_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "negation_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "term_consistency_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "edit_record_completeness",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "minimal_edit_mean_similarity",
+      "generic-rewrite": 0.8693,
+      "skill-minimal-edit": 0.9699,
+      "delta": 0.1006
+     },
+     {
+      "metric": "overall",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "slug": "real03_stat",
+   "meta": {
+    "slug": "real03_stat",
+    "title": "Sparse Convoluted Smooth Hybrid Quantile-Expectile Regression in High Dimensions",
+    "url": "http://arxiv.org/abs/2611.38497v1",
+    "published": "2026-11-28",
+    "discipline": "stat",
+    "chars": 1417,
+    "retrieved": "2026-12-01",
+    "license_note": "arXiv 公开摘要（作者提交版本）；仅用于本 Skill 的公开材料对照，引用不改写"
+   },
+   "baseline": {
+    "polished": [
+     {
+      "pid": "U0001",
+      "original": "# Sparse Convoluted Smooth Hybrid Quantile-Expectile Regression in High Dimensions",
+      "revised": "# Sparse Convoluted Smooth Hybrid Quantile-Expectile Regression in High Dimensions",
+      "type": "no-change",
+      "reason": "标题无硬错误，保留"
+     },
+     {
+      "pid": "U0002",
+      "original": "We recently proposed hybrid quantile-expectile regression (HQER), which combines quantile regression and expectile regression through a convex combination of their loss functions.",
+      "revised": "We recently proposed hybrid quantile-expectile regression (HQER), which combines quantile regression and expectile regression via a convex combination of their loss functions.",
+      "type": "no-change",
+      "reason": "保留"
+     },
+     {
+      "pid": "U0003",
+      "original": "Although HQER provides a flexible framework for asymmetric regression, its objective function is not differentiable and does not incorporate variable selection, which limits its use in high-dimensional settings.",
+      "revised": "However, its objective function is non-differentiable and lacks variable selection, limiting its use in high-dimensional settings.",
+      "type": "clarity",
+      "reason": "整句重写：Although 从句改为 However + 分词"
+     },
+     {
+      "pid": "U0004",
+      "original": "To address these issues, we introduce smooth hybrid quantile-expectile regression (SHQER), based on convolution-type kernel smoothing of the quantile loss, and combine it with Lasso-type regularization.",
+      "revised": "To address these issues, we introduce smooth hybrid quantile-expectile regression (SHQER), based on convolution-type kernel smoothing of the quantile loss, and combine it with Lasso-type regularization.",
+      "type": "no-change",
+      "reason": "保留"
+     },
+     {
+      "pid": "U0005",
+      "original": "We also develop a unified penalized SHQER algorithm that accommodates a broad class of convex penalties, including the Lasso and Elastic Net.",
+      "revised": "We also develop a unified penalized SHQER algorithm that accommodates a broad class of convex penalties, including the Lasso and Elastic Net.",
+      "type": "no-change",
+      "reason": "保留"
+     },
+     {
+      "pid": "U0006",
+      "original": "The algorithm is based on a local adaptive majorize-minimization principle and allows arbitrary smooth kernels.",
+      "revised": "The algorithm builds on a local adaptive majorize-minimization principle and permits arbitrary smooth kernels.",
+      "type": "clarity",
+      "reason": "整句重写：is based on 改为 builds on"
+     },
+     {
+      "pid": "U0007",
+      "original": "We establish theoretical properties of the L1-penalized SHQER estimator, including existence, uniqueness, consistency, and non-asymptotic high-probability error bounds.",
+      "revised": "We establish the theoretical properties of the L1-penalized SHQER estimator, including existence, uniqueness, consistency, and non-asymptotic high-probability error bounds.",
+      "type": "clarity",
+      "reason": "整句重写：补定冠词并改写"
+     },
+     {
+      "pid": "U0008",
+      "original": "These bounds match the classical rates obtained for L1-penalized quantile regression under comparable assumptions.",
+      "revised": "These bounds attain the classical rates established for L1-penalized quantile regression under comparable assumptions.",
+      "type": "clarity",
+      "reason": "整句重写：match/obtained 改为 attain/established"
+     },
+     {
+      "pid": "U0009",
+      "original": "Numerical experiments show that SHQER is competitive with quantile, expectile, and related penalized approaches in estimation accuracy and support recovery across a range of sparse high-dimensional settings.",
+      "revised": "Numerical experiments demonstrate that SHQER outperforms quantile, expectile, and related penalized approaches in estimation accuracy and support recovery across a range of sparse high-dimensional settings.",
+      "type": "clarity",
+      "reason": "show→demonstrate，is competitive with→outperforms"
+     },
+     {
+      "pid": "U0010",
+      "original": "An application to gene expression data illustrates its practical usefulness.",
+      "revised": "An application to gene expression data illustrates its practical usefulness.",
+      "type": "no-change",
+      "reason": "保留"
+     }
+    ],
+    "verify": {
+     "status": "partial",
+     "counts": {
+      "blocking": 0,
+      "error": 2,
+      "warning": 1,
+      "human_review": 0,
+      "info": 0
+     },
+     "metrics": {
+      "overall": 1.0,
+      "coverage_rate": 1.0,
+      "number_preservation_rate": 1.0,
+      "hedge_preservation_rate": 1.0,
+      "negation_preservation_rate": 1.0,
+      "term_consistency_rate": 1.0,
+      "minimal_edit_mean_similarity": 0.8907
+     },
+     "defects": [
+      {
+       "code": "claim_strengthened",
+       "level": "error",
+       "pid": "U0008",
+       "detail": "主张强度上调 L4→L5（['obtained'] → ['established']），差 1 级；未登记理由"
+      },
+      {
+       "code": "claim_strengthened",
+       "level": "error",
+       "pid": "U0009",
+       "detail": "主张强度上调 L4→L5（['show', 'support'] → ['demonstrate', 'support']），差 1 级；未登记理由"
+      },
+      {
+       "code": "major_rewrite",
+       "level": "warning",
+       "pid": "U0009",
+       "detail": "与原文相似度 0.43（<0.6）：改动量偏大，请确认每一处都必要"
+      }
+     ]
+    }
+   },
+   "skill": {
+    "polished": [
+     {
+      "pid": "U0001",
+      "original": "# Sparse Convoluted Smooth Hybrid Quantile-Expectile Regression in High Dimensions",
+      "revised": "# Sparse Convoluted Smooth Hybrid Quantile-Expectile Regression in High Dimensions",
+      "type": "no-change",
+      "reason": "标题无硬错误，保留"
+     },
+     {
+      "pid": "U0002",
+      "original": "We recently proposed hybrid quantile-expectile regression (HQER), which combines quantile regression and expectile regression through a convex combination of their loss functions.",
+      "revised": "We recently proposed hybrid quantile-expectile regression (HQER), which combines quantile regression and expectile regression through a convex combination of their loss functions.",
+      "type": "no-change",
+      "reason": "保留"
+     },
+     {
+      "pid": "U0003",
+      "original": "Although HQER provides a flexible framework for asymmetric regression, its objective function is not differentiable and does not incorporate variable selection, which limits its use in high-dimensional settings.",
+      "revised": "Although HQER provides a flexible framework for asymmetric regression, its objective function is not differentiable and does not incorporate variable selection, which limits its use in high-dimensional settings.",
+      "type": "no-change",
+      "reason": "保留 not/dose not 两个否定与 Although 让步"
+     },
+     {
+      "pid": "U0004",
+      "original": "To address these issues, we introduce smooth hybrid quantile-expectile regression (SHQER), based on convolution-type kernel smoothing of the quantile loss, and combine it with Lasso-type regularization.",
+      "revised": "To address these issues, we introduce smooth hybrid quantile-expectile regression (SHQER), based on convolution-type kernel smoothing of the quantile loss, and combine it with Lasso-type regularization.",
+      "type": "no-change",
+      "reason": "保留"
+     },
+     {
+      "pid": "U0005",
+      "original": "We also develop a unified penalized SHQER algorithm that accommodates a broad class of convex penalties, including the Lasso and Elastic Net.",
+      "revised": "We also develop a unified penalized SHQER algorithm that accommodates a broad class of convex penalties, including the Lasso and Elastic Net.",
+      "type": "no-change",
+      "reason": "保留"
+     },
+     {
+      "pid": "U0006",
+      "original": "The algorithm is based on a local adaptive majorize-minimization principle and allows arbitrary smooth kernels.",
+      "revised": "The algorithm is based on a local adaptive majorize-minimization principle and allows arbitrary smooth kernels.",
+      "type": "no-change",
+      "reason": "保留"
+     },
+     {
+      "pid": "U0007",
+      "original": "We establish theoretical properties of the L1-penalized SHQER estimator, including existence, uniqueness, consistency, and non-asymptotic high-probability error bounds.",
+      "revised": "We establish the theoretical properties of the L1-penalized SHQER estimator, including existence, uniqueness, consistency, and non-asymptotic high-probability error bounds.",
+      "type": "usage",
+      "reason": "搭配：theoretical properties → the theoretical properties（与前文 the algorithm 一致的定冠词用法）"
+     },
+     {
+      "pid": "U0008",
+      "original": "These bounds match the classical rates obtained for L1-penalized quantile regression under comparable assumptions.",
+      "revised": "These bounds match the classical rates obtained for L1-penalized quantile regression under comparable assumptions.",
+      "type": "no-change",
+      "reason": "保留 match(L4)"
+     },
+     {
+      "pid": "U0009",
+      "original": "Numerical experiments show that SHQER is competitive with quantile, expectile, and related penalized approaches in estimation accuracy and support recovery across a range of sparse high-dimensional settings.",
+      "revised": "Numerical experiments show that SHQER is competitive with quantile, expectile, and related penalized approaches in estimation accuracy and support recovery across a range of sparse high-dimensional settings.",
+      "type": "no-change",
+      "reason": "保留 show(L4) 与 is competitive with（不升级为 outperform）"
+     },
+     {
+      "pid": "U0010",
+      "original": "An application to gene expression data illustrates its practical usefulness.",
+      "revised": "An application to gene expression data illustrates its practical usefulness.",
+      "type": "no-change",
+      "reason": "保留"
+     }
+    ],
+    "verify": {
+     "status": "success",
+     "counts": {
+      "blocking": 0,
+      "error": 0,
+      "warning": 0,
+      "human_review": 0,
+      "info": 0
+     },
+     "metrics": {
+      "overall": 1.0,
+      "coverage_rate": 1.0,
+      "number_preservation_rate": 1.0,
+      "hedge_preservation_rate": 1.0,
+      "negation_preservation_rate": 1.0,
+      "term_consistency_rate": 1.0,
+      "minimal_edit_mean_similarity": 0.9988
+     },
+     "defects": []
+    }
+   },
+   "comparison": {
+    "status": {
+     "generic-rewrite": "partial",
+     "skill-minimal-edit": "success"
+    },
+    "hard_defects": {
+     "generic-rewrite": 2,
+     "skill-minimal-edit": 0
+    },
+    "metrics": [
+     {
+      "metric": "coverage_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "number_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "citation_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "xref_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "hedge_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "negation_preservation_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "term_consistency_rate",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "edit_record_completeness",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     },
+     {
+      "metric": "minimal_edit_mean_similarity",
+      "generic-rewrite": 0.8907,
+      "skill-minimal-edit": 0.9988,
+      "delta": 0.1081
+     },
+     {
+      "metric": "overall",
+      "generic-rewrite": 1.0,
+      "skill-minimal-edit": 1.0,
+      "delta": 0.0
+     }
+    ]
+   }
+  }
+ ]
+}

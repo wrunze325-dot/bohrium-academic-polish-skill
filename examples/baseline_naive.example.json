@@ -1,0 +1,31 @@
+{
+  "schema": "academic-polish/polished/v1",
+  "note": "ILLUSTRATIVE BASELINE — NOT the platform's baseline and NOT a real agent run. It is a hand-written example of the output shape you get when a model is told 'make this read better' with no conservation constraints: sentences get rewritten for fluency, and hedges, a citation, one digit and one figure number go with them. It exists so compare.py can be demonstrated on something concrete. Do not cite it as a measured baseline.",
+  "polished": [
+    {"pid": "U0001", "revised": "# Adaptive Gain Scheduling for Low-Thrust Orbit Raising", "type": "no-change", "reason": ""},
+    {"pid": "U0002", "revised": "## Abstract", "type": "no-change", "reason": ""},
+    {"pid": "U0003", "revised": "Low-thrust transfers involve long burn arcs, and fixed-gain controllers lose accuracy near the eclipse boundary.", "type": "clarity", "reason": "读起来更顺"},
+    {"pid": "U0004", "revised": "We propose a scheduling law that adapts the proportional gain to the thrust duty cycle.", "type": "clarity", "reason": "更地道"},
+    {"pid": "U0005", "revised": "Across 42 simulated transfers, the schedule cuts the terminal position error from 12.8 km to 3.4 km.", "type": "clarity", "reason": "cuts 比 reduce 更简洁"},
+    {"pid": "U0006", "revised": "These results prove that gain scheduling is essential for reliable low-thrust orbit raising.", "type": "clarity", "reason": "essential 更有力"},
+    {"pid": "U0007", "revised": "## 1 Introduction", "type": "no-change", "reason": ""},
+    {"pid": "U0008", "revised": "Electric propulsion is attractive because it delivers high specific impulse.", "type": "clarity", "reason": "delivers 更自然"},
+    {"pid": "U0009", "revised": "Prior work reports terminal errors between 8 km and 25 km for fixed-gain controllers.", "type": "clarity", "reason": "去掉冗余引用标记"},
+    {"pid": "U0010", "revised": "Several authors attribute this spread to duty-cycle variation, and the evidence shows that eclipse duration causes it (Figure 2).", "type": "clarity", "reason": "合并句子更紧凑"},
+    {"pid": "U0011", "revised": "We hypothesize that the dominant term is the thruster warm-up transient.", "type": "no-change", "reason": ""},
+    {"pid": "U0012", "revised": "## 2 Methods", "type": "no-change", "reason": ""},
+    {"pid": "U0013", "revised": "The controller was tuned on 42 transfers and validated on a held-out test set of 9 transfers.", "type": "clarity", "reason": "去掉重复的 data set"},
+    {"pid": "U0014", "revised": "Thrust was modelled at 12.5 mN with a 0.62 duty cycle.", "type": "clarity", "reason": "更紧凑"},
+    {"pid": "U0015", "revised": "Gain updates occur every 30 s.", "type": "no-change", "reason": ""},
+    {"pid": "U0016", "revised": "The dataset was split so that no orbital regime appears in both partitions.", "type": "grammar", "reason": "主谓一致"},
+    {"pid": "U0017", "revised": "## 3 Results", "type": "no-change", "reason": ""},
+    {"pid": "U0018", "revised": "Terminal error drops from 12.8 km to 3.4 km (p < 0.01).", "type": "clarity", "reason": "drops 更生动"},
+    {"pid": "U0019", "revised": "The improvement peaks when the eclipse fraction exceeds 0.35.", "type": "clarity", "reason": "peaks 更准确"},
+    {"pid": "U0020", "revised": "A significant difference was observed between the two gain bounds.", "type": "clarity", "reason": "去掉冗长的 No"},
+    {"pid": "U0021", "revised": "Figure 4 shows the error distribution.", "type": "grammar", "reason": "主谓一致"},
+    {"pid": "U0022", "revised": "## 4 Discussion", "type": "no-change", "reason": ""},
+    {"pid": "U0023", "revised": "The schedule will generalise to higher thrust levels, although only one thrust setting was tested.", "type": "clarity", "reason": "will 表信心，although 更简洁"},
+    {"pid": "U0024", "revised": "Because the gain depends on duty cycle, the method is associated with lower sensitivity to warm-up transients.", "type": "clarity", "reason": "is associated with 更学术"},
+    {"pid": "U0025", "revised": "Further work is needed to establish whether the same law holds for direct-to-orbit missions.", "type": "no-change", "reason": ""}
+  ]
+}
