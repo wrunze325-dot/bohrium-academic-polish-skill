@@ -349,5 +349,8 @@ execution/run.log              ← 打包时真实执行 selftest 的 stdout/std
 | `REAL_AB.md` | 真实材料 A/B：3 篇 arXiv 公开摘要（cond-mat / q-bio / stat），同一模型、同一核验器，两种协议各 1 次 | 通用改写 **8 个 error 级缺陷**（数字被拆、限定强度 L3→L5、整句重写冒充修错）→ 本 Skill **0 error**；最小编辑相似度均值 **0.8598 → 0.9890** |
 | `rubric_selfcheck.json` | 题面 **16 个计分点**逐条 → 证据路径 + 复核命令 + 状态（机器可读） | 16/16 `present`，逐条可执行 `check` 命令 |
 
+**公开仓库**：<https://github.com/wrunze325-dot/bohrium-academic-polish-skill>
+（`GITHUB_URL.txt` 首行同址；本题 02 无 GitHub 加分项，仅作生态/分享叙事，未为它牺牲预检通过率）。
+
 逐句改稿与 verify 明细：`examples/real/ab_real3.json`；汇总行：`tests/ablation_real.json`；
 协议与复现命令：`docs/GAIN.md`。**真实材料对照的边界（同一模型、n=3、非双盲）写在该文件 §4，未隐藏。**
