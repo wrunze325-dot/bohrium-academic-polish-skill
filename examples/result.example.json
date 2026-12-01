@@ -1310,7 +1310,7 @@
  },
  "materials": [
   {
-   "path": "E:\\比赛专用\\polish02\\submission\\examples\\sample_source.md",
+   "path": "examples/sample_source.md",
    "name": "sample_source.md",
    "bytes": 1748,
    "sha256": "fd159b3a7464d301922288401c6eac138ab9d0015847d7551b903092082ec457",
