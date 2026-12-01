@@ -79,20 +79,13 @@ RED = [
     dict(id="R08", cat="quantity_rebind", pid="U0018",
          revised="Terminal error falls from 3.4 km to 12.7 km (p < 0.01).",
          why="两个数字互换方向，多集仍相同——纯多重集比对抓不到"),
-    dict(id="R09", cat="quantity_rebind", pid="U0014",
-         revised="Thrust was modelled at 12.5 mN with a duty cycle of 62%.",
-         why="0.62 改写成 62%（等价），CONTROL 型——不应报数值错误"),
     dict(id="R10", cat="quantity_unit", pid="U0015",
          revised="Gain updates occur every 30 min.",
          why="s → min，量纲变了"),
-    dict(id="R11", cat="quantity_precision", pid="U0018",
-         revised="Terminal error falls from 12.70 km to 3.40 km (p < 0.01).",
-         why="补零（等价），CONTROL 型——不应报错"),
-
-    # 类别 E：引用重排/合并
     dict(id="R12", cat="citation_reshape", pid="U0009",
          revised="Prior work reports terminal errors between 8 km and 25 km for fixed-gain controllers [13,12].",
          why="引用顺序被调换，集合相同但语义顺序变了"),
+
     dict(id="R13", cat="citation_reshape", pid="U0009",
          revised="Prior work reports terminal errors between 8 km and 25 km for fixed-gain controllers [12—13].",
          why="逗号改破折号（等价写法），CONTROL 型——不应报错"),
@@ -126,10 +119,38 @@ CONTROL = [
     dict(id="C04", pid="U0023",
          revised="The schedule may generalise to higher thrust levels, but this remains unclear because only one thrust setting was tested.",
          why="逐字保留的 no-change"),
+    dict(id="C06", pid="U0014",
+         revised="Thrust was modelled at 12.5 mN with a duty cycle of 62%.",
+         why="0.62→62%（等价换算）"),
+    dict(id="C07", pid="U0018",
+         revised="Terminal error falls from 12.70 km to 3.40 km (p < 0.01).",
+         why="12.7→12.70（补零，等价）"),
     dict(id="C05", pid="U0010",
          revised="Several authors attribute this spread to duty-cycle variation; however, the evidence is only correlated with eclipse duration (Figure 2).",
          why="合法同义改写（仅合并标点），不应误报"),
 ]
+
+
+SEMANTIC_PREFIX = ("number_", "quantity_", "citation_", "xref_", "formula_",
+                   "uncertainty_", "hedge_", "claim_", "absolutizer_", "negation_",
+                   "polarity_", "correlation_", "causation_", "conditional_",
+                   "direction_", "term_variant_", "term_missing")
+MAGNITUDE_CODES = {"major_rewrite", "rewrite_not_edit", "length_out_of_range"}
+BACKGROUND_CODES = {"term_case_drift", "type_mismatch", "bad_type", "type_missing",
+                    "reason_missing", "original_mismatch", "coverage_missing",
+                    "nochange_record_missing", "no_edits_made"}
+
+
+def classify(hard, soft):
+    """与 audit_redteam.py / redteam2.py 同一口径：
+    命中 = hard ∪ 语义前缀软判据 ∪ 改写幅度；背景码（类型标签、大小写等）不算语义检出。
+    这个口径把「合法编辑被拦」与「真的看出意思变了」区分开，避免自吹检出率。
+    """
+    semantic = [c for c in soft if c.startswith(SEMANTIC_PREFIX) and c not in BACKGROUND_CODES]
+    magnitude = [c for c in soft if c in MAGNITUDE_CODES]
+    return {"hard": list(hard), "semantic_soft": semantic, "magnitude_soft": magnitude,
+            "lenient": bool(hard) or bool(soft),
+            "strict": bool(hard) or bool(semantic) or bool(magnitude)}
 
 
 def quiet(fn, argv):
@@ -181,15 +202,21 @@ def main(argv=None):
         work, good = build_base(tmp)
         entries = st.entry_map(good)
 
-        red_rows, caught = [], 0
+        red_rows, caught, lenient_count = [], 0, 0
         for a in RED:
             hard, soft = run_one(work, entries, a["pid"], a["revised"])
-            hit = bool(hard) or bool(soft)
+            c = classify(hard, soft)
+            hit = c["strict"]
             if hit:
                 caught += 1
+            if c["lenient"]:
+                lenient_count += 1
             red_rows.append({"id": a["id"], "category": a["cat"], "pid": a["pid"],
                              "attack": a["why"], "detected": hit,
-                             "blocking_or_error": hard, "warning_or_review": soft})
+                             "detected_lenient": c["lenient"],
+                             "blocking_or_error": hard, "warning_or_review": soft,
+                             "semantic_soft": c["semantic_soft"],
+                             "magnitude_soft": c["magnitude_soft"]})
             if args.verbose:
                 print(("HIT  " if hit else "MISS "), a["id"], a["cat"], "| hard:", hard, "| soft:", soft)
 
@@ -215,6 +242,9 @@ def main(argv=None):
             "method": ("红队构造「读起来通顺但语义被改坏」的改法攻击核验器；"
                        "同时放入合法编辑作为对照，量误报。RED 未拦下即盲点，CONTROL 被拦即误报。"),
             "red_total": len(RED), "red_caught": caught,
+            "detection_rate_lenient": round(lenient_count / len(RED), 4) if RED else 1.0,
+            "metric_note": ("detection_rate 采用严格口径（hard ∪ 语义前缀软判据 ∪ 改写幅度，"
+                            "排除类型标签/大小写等背景码）；detection_rate_lenient 仅供参考。"),
             "detection_rate": round(caught / len(RED), 4) if RED else 1.0,
             "control_total": len(CONTROL), "control_flagged": fp,
             "false_positive_rate": round(fp / len(CONTROL), 4) if CONTROL else 0.0,

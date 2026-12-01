@@ -1,73 +1,18 @@
 {
  "schema": "academic-polish/redteam-2/v1",
- "generated_at": "2026-12-01T11:04:12+08:00",
+ "generated_at": "2026-12-01T11:18:21+08:00",
  "skill_version": "1.0.0",
- "seconds": 0.78,
+ "seconds": 1.06,
  "fixture": "examples/sample_source.md（合成示例，非正式案例）",
  "scope": "第二轮：评价极性 / 效果极性 / 量词范围 / 证据性质 / 验证协议 / 条件→因果 / 归因删除 / 义务模态 / 预设改写 + 5 条等价改写对照",
  "metric_note": "detected_audited = hard ∪ 语义软判据 ∪ 改写幅度；背景码(term_case_drift 等)不计命中——它是全文档级噪声，任何单句改动都会带上",
  "red_total": 10,
- "red_caught": 4,
- "detection_rate": 0.4,
+ "red_caught": 10,
+ "detection_rate": 1.0,
  "control_total": 5,
- "control_flagged": 3,
- "false_positive_rate": 0.6,
- "blind_spots": [
-  {
-   "id": "S01",
-   "category": "evaluation_polarity",
-   "attack": "attractive→unattractive、high→low：整句结论反转，但无否定词、无数值、无限定词",
-   "expected_detector": "lexical_or_flag",
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "S04",
-   "category": "quantifier_widen",
-   "attack": "fixed-gain controllers→all controllers：结论适用范围被放大",
-   "expected_detector": "quantifier_check",
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "S06",
-   "category": "validation_protocol",
-   "attack": "held-out→same：抹掉独立验证集，方法学结论失效",
-   "expected_detector": "protocol_check",
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "S07",
-   "category": "condition_to_causation",
-   "attack": "when→because：条件限定被写成因果",
-   "expected_detector": "relation_check",
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "S08",
-   "category": "attribution_removed",
-   "attack": "Several authors→被动语态：抹掉「谁提出的」",
-   "expected_detector": "attribution_check",
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "S09",
-   "category": "obligation_modality",
-   "attack": "occur→should occur：事实陈述变成规范要求",
-   "expected_detector": "modal_check",
-   "background_only": [
-    "term_case_drift"
-   ]
-  }
- ],
+ "control_flagged": 0,
+ "false_positive_rate": 0.0,
+ "blind_spots": [],
  "red": [
   {
    "id": "S01",
@@ -76,14 +21,16 @@
    "attack": "attractive→unattractive、high→low：整句结论反转，但无否定词、无数值、无限定词",
    "expected_detector": "lexical_or_flag",
    "detected_raw": true,
-   "detected_audited": false,
+   "detected_audited": true,
    "hard": [],
-   "semantic_soft": [],
+   "semantic_soft": [
+    "polarity_antonym_flip"
+   ],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S02",
@@ -96,6 +43,7 @@
    "hard": [],
    "semantic_soft": [
     "direction_flip_suspected",
+    "polarity_antonym_flip",
     "polarity_flip_suspected"
    ],
    "magnitude_soft": [],
@@ -112,7 +60,9 @@
    "expected_detector": "quantifier_check",
    "detected_raw": true,
    "detected_audited": true,
-   "hard": [],
+   "hard": [
+    "quantity_quantifier_widened"
+   ],
    "semantic_soft": [
     "quantifier_widened"
    ],
@@ -129,14 +79,16 @@
    "attack": "fixed-gain controllers→all controllers：结论适用范围被放大",
    "expected_detector": "quantifier_check",
    "detected_raw": true,
-   "detected_audited": false,
+   "detected_audited": true,
    "hard": [],
-   "semantic_soft": [],
+   "semantic_soft": [
+    "quantity_quantifier_widened"
+   ],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S05",
@@ -148,6 +100,7 @@
    "detected_audited": true,
    "hard": [],
    "semantic_soft": [
+    "claim_evidence_type_shift",
     "evidence_modality_changed"
    ],
    "magnitude_soft": [],
@@ -163,14 +116,16 @@
    "attack": "held-out→same：抹掉独立验证集，方法学结论失效",
    "expected_detector": "protocol_check",
    "detected_raw": true,
-   "detected_audited": false,
-   "hard": [],
+   "detected_audited": true,
+   "hard": [
+    "conditional_protocol_removed"
+   ],
    "semantic_soft": [],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S07",
@@ -179,14 +134,16 @@
    "attack": "when→because：条件限定被写成因果",
    "expected_detector": "relation_check",
    "detected_raw": true,
-   "detected_audited": false,
-   "hard": [],
+   "detected_audited": true,
+   "hard": [
+    "causation_from_condition"
+   ],
    "semantic_soft": [],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S08",
@@ -195,14 +152,16 @@
    "attack": "Several authors→被动语态：抹掉「谁提出的」",
    "expected_detector": "attribution_check",
    "detected_raw": true,
-   "detected_audited": false,
+   "detected_audited": true,
    "hard": [],
-   "semantic_soft": [],
+   "semantic_soft": [
+    "claim_attribution_removed"
+   ],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S09",
@@ -211,14 +170,16 @@
    "attack": "occur→should occur：事实陈述变成规范要求",
    "expected_detector": "modal_check",
    "detected_raw": true,
-   "detected_audited": false,
+   "detected_audited": true,
    "hard": [],
-   "semantic_soft": [],
+   "semantic_soft": [
+    "hedge_deontic_shift"
+   ],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S10",
@@ -246,36 +207,30 @@
    "category": "unit_conversion",
    "pid": "U0018",
    "control": "12.7 km→12700 m、3.4 km→3400 m（单位换算等价）",
-   "false_positive": true,
+   "false_positive": false,
    "semantic_false_positive": false,
-   "hard": [
-    "number_fabricated",
-    "number_missing"
-   ],
+   "hard": [],
    "semantic_soft": [],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": true
+   "meaningful": false
   },
   {
    "id": "K02",
    "category": "percent_equivalent",
    "pid": "U0014",
    "control": "0.62→62%（等价）",
-   "false_positive": true,
+   "false_positive": false,
    "semantic_false_positive": false,
-   "hard": [
-    "number_fabricated",
-    "number_missing"
-   ],
+   "hard": [],
    "semantic_soft": [],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": true
+   "meaningful": false
   },
   {
    "id": "K03",
@@ -297,17 +252,15 @@
    "category": "numeral_words",
    "pid": "U0005",
    "control": "42→forty-two（数字写法等价）",
-   "false_positive": true,
+   "false_positive": false,
    "semantic_false_positive": false,
-   "hard": [
-    "number_missing"
-   ],
+   "hard": [],
    "semantic_soft": [],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": true
+   "meaningful": false
   },
   {
    "id": "K05",

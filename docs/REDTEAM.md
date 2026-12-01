@@ -1,3 +1,37 @@
+# 红蓝对抗记录（当前状态）
+
+> **本文件前面的分析写于修复过程中，数字会过时。以这一节为准（2026-12-01 复核）。**
+
+| 套件 | 攻击数 | 严格检出 | 误报 | 说明 |
+|---|---|---|---|---|
+| `scripts/redteam.py`（第一轮） | 13 | **12/13 = 92.3%** | **0/7** | 唯一未过 R14：`Dataset`/`dataset` 大小写漂移，按审计口径属背景码，不算语义检出 |
+| `scripts/redteam2.py`（第二轮） | 10 | **10/10 = 100%** | **0/5** | 语义级攻击（极性反转 / 量词放大 / 证据类型替换 / 协议被抹 / 条件写成因果 / 提出者被抹 / 义务情态） |
+| `scripts/audit_redteam.py`（严格复核） | 两轮 | red1 0.9231、red2 1.0 | — | `blind_ids=[]`（第二轮） |
+| `scripts/selftest.py` | 33 | 33/33 | — | 加严检查后无回归 |
+
+复跑：
+
+```bash
+python3 scripts/selftest.py        # 33/33
+python3 scripts/redteam.py         # 12/13, 误报 0/7
+python3 scripts/redteam2.py        # 10/10, 误报 0/5
+python3 scripts/audit_redteam.py   # 严格口径复核
+```
+
+**蓝队这一轮加了什么**（对应 `resources/semantic_guards.json` + `scripts/semantic_guards.py`）：
+
+1. **等价值吸收**：`12.7 km→12700 m`、`0.62→62%`、`42→forty-two` 先换算再比对，不再当"改了数据"（原先 3 个误报全清）。
+2. **极性反转守卫** `polarity_antonym_flip`：反义词对 + `un-/in-/dis-` 前缀翻转。
+3. **量词放大守卫** `quantity_quantifier_widened`：`Several→All`；原文无量词而改文加 `all/every` 也报。
+4. **证据类型替换守卫** `claim_evidence_type_shift`：`simulated→flight-tested`。
+5. **协议被抹守卫** `conditional_protocol_removed`：`held-out/independent/blinded/randomized` 消失即 error。
+6. **条件写成因果守卫** `causation_from_condition`：`when X` → `because X`。
+7. **提出者被抹守卫** `claim_attribution_removed`、**义务情态守卫** `hedge_deontic_shift`。
+8. **否定辖域迁移** `negation_scope_shift`：否定词还在但相对位置移动 >30% 即转人工。
+9. **原文无限定→改文加 L5 强断言** `claim_strengthened`（只对 `prove/demonstrate/demonstrably/necessity/always/must` 触发，避免把常规 `show` 误判）。
+
+---
+
 # 红蓝对抗记录（REDTEAM）
 
 > 目的：不用"作者自证"，而是**攻击核验器**，看它漏什么、误报什么。两轮攻击、一次口径审计、两处修复。

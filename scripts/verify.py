@@ -23,6 +23,7 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import polishlib as P  # noqa: E402
+import semantic_guards as SG  # noqa: E402
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -145,10 +146,27 @@ def valid_types():
 
 
 def check_quantities(F, u, revised, L):
-    src = P.extract_quantities(u["text"])
-    dst = P.extract_quantities(revised)
+    # 先做等价值展开与吸收：12.7 km→12700 m、0.62→62%、42→forty-two 都是等价换算，
+    # 不能当"改了数据"。红队第二轮把这三种当合法编辑用，原先全被误报。
+    src = P.extract_quantities(SG.expand_number_words(u["text"]))
+    dst = P.extract_quantities(SG.expand_number_words(revised))
     sc = Counter(q["norm"] for q in src)
     dc = Counter(q["norm"] for q in dst)
+    missing, extra = list((sc - dc).elements()), list((dc - sc).elements())
+    absorbed = []
+    for m in list(missing):
+        for e in extra:
+            if SG.equivalent(m, e):
+                missing.remove(m)
+                extra.remove(e)
+                absorbed.append({"from": m, "to": e})
+                break
+    if absorbed:
+        F.add("quantity_format_equivalent", "info", u["pid"],
+              "以下数值是等价换算，未按改动处理：" + json.dumps(absorbed, ensure_ascii=False)[:200],
+              u["locator"], evidence={"absorbed": absorbed})
+    sc = Counter(missing)
+    dc = Counter(extra)
     for norm, n in (sc - dc).items():
         if not norm:
             continue
@@ -276,6 +294,15 @@ def check_strength(F, u, revised, L, entry):
     dst_terms = [h[1] for h in dst_hits]
 
     if not src_lvl:
+        # 原文一个强度标记都没有，改文却引入了 L5 强断言（prove / demonstrate / demonstrably /
+        # necessarily / always / must）——这是往作者嘴里塞结论。只对 L5 报，避免把常规的
+        # show / indicate 误判（它们本来就常用于 Results）。
+        if dst_lvl >= 5:
+            F.add("claim_strengthened", "warning", u["pid"],
+                  f"原文无任何强度标记，改文引入 L5 强断言：{[h[1] for h in dst_hits]}；"
+                  "等于替作者加了未声明的确定性",
+                  u["locator"], original=u["text"], revised=revised,
+                  evidence={"from": [], "to": [h[1] for h in dst_hits]})
         return src_lvl, dst_lvl
 
     if src_lvls.get(1) and not dst_lvls.get(1):
@@ -678,6 +705,7 @@ def main(argv=None):
             xref_ok += sum((x1 & x2).values())
         check_formulas(F, u, revised)
         check_quantity_binding(F, u, revised)
+        SG.check_semantics(F, u, revised)
         s_lvl, d_lvl = check_strength(F, u, revised, L, entry)
         if s_lvl:
             hedge_changed += 1

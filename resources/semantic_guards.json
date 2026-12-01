@@ -1,0 +1,170 @@
+{
+  "schema": "academic-polish/semantic_guards/v1",
+  "version": "1.0.0",
+  "purpose": "词表法挡不住的语义级改动：极性反转、量词放大、证据类型替换、验证协议被抹、条件写成因果、提出者被抹、事实陈述变成规范要求。红队第二轮（redteam2）把这些全部绕过了核验器，本文件是蓝队的应对：每条守卫只报 warning / human_review，不冒充硬判据。",
+  "provenance": "为本 Skill 手写。不依赖语料统计；每条的判定都是「原文出现 A 且改文出现 B（且 A 消失）」这类可机械检查的模式。",
+  "rules": [
+    "G1 守卫只出 warning / human_review 级别。语义级改动无法机械化定性，宁可交人工。",
+    "G2 每条守卫都要求「原文有、改文没有」+「改文有新值」，单向成立才报，避免同义改写误炸。",
+    "G3 等价值换算（12.7 km→12700 m、0.62→62%、42→forty-two）不算改动，必须先做等价吸收再报数值差异。",
+    "G4 守卫命中即视为「语义可疑」，需要人读；不因为它只是 warning 就忽略。"
+  ],
+  "antonyms": {
+    "gloss": "评价极性反转。原文用一个词，改文换成它的反义（或加 un-/in-/dis- 前缀），句子结论就反了。",
+    "pairs": [
+      ["attractive", "unattractive"],
+      ["high", "low"],
+      ["increase", "decrease"],
+      ["improve", "worsen"],
+      ["positive", "negative"],
+      ["sufficient", "insufficient"],
+      ["appropriate", "inappropriate"],
+      ["accurate", "inaccurate"],
+      ["successful", "unsuccessful"],
+      ["valid", "invalid"],
+      ["advantage", "disadvantage"],
+      ["effective", "ineffective"],
+      ["robust", "fragile"],
+      ["better", "worse"],
+      ["higher", "lower"],
+      ["larger", "smaller"],
+      ["faster", "slower"],
+      ["stronger", "weaker"]
+    ],
+    "prefix_flip": {
+      "gloss": "原文的 X 在改文里变成 unX / inX / disX，属极性翻转。",
+      "prefixes": ["un", "in", "dis", "non"]
+    }
+  },
+  "quantifiers": {
+    "gloss": "量词强度阶梯。把 Several 改成 All、把「fixed-gain controllers」扩成「all controllers」，结论适用范围被放大。",
+    "scale": {
+      "none": 0,
+      "no": 0,
+      "never": 0,
+      "few": 1,
+      "little": 1,
+      "some": 2,
+      "a few": 2,
+      "several": 3,
+      "many": 4,
+      "much": 4,
+      "most": 5,
+      "mostly": 5,
+      "almost all": 6,
+      "nearly all": 6,
+      "all": 7,
+      "every": 7,
+      "each": 7,
+      "any": 7,
+      "always": 7,
+      "全部": 7,
+      "所有": 7,
+      "每个": 7,
+      "多数": 5,
+      "大多数": 5,
+      "许多": 4,
+      "一些": 2,
+      "少数": 1,
+      "若干": 3
+    },
+    "widen_jump_error": 2
+  },
+  "evidence_types": {
+    "gloss": "证据类型替换：把仿真说成飞行实测、把体外说成体内。这类改动会让读者误判证据强度，但没有任何词/数字变化。",
+    "groups": {
+      "simulated": ["simulated", "simulation", "numerical", "modelled", "modeled",
+                    "theoretical", "analytical", "in silico", "仿真", "数值"],
+      "measured": ["measured", "experimental", "observed", "empirical", "bench test",
+                   "实测", "实验测量"],
+      "flight": ["flight-tested", "flight tested", "in flight", "on-orbit", "on orbit",
+                 "in-orbit", "飞行实测", "在轨"],
+      "in_vitro": ["in vitro", "体外", "cell culture", "细胞培养"],
+      "in_vivo": ["in vivo", "体内", "animal model", "动物模型"]
+    }
+  },
+  "protocol_terms": {
+    "gloss": "方法学协议被抹掉：held-out / independent / blinded / randomized。删掉这些词，方法的可信度就被夸大了。",
+    "terms": ["held-out", "held out", "holdout", "independent", "blinded", "blind",
+              "randomized", "randomised", "randomization", "randomisation",
+              "cross-validation", "cross validation", "separate test set",
+              "validation set", "out-of-sample", "留出", "独立验证", "盲法", "随机分组", "交叉验证"]
+  },
+  "conditions": {
+    "gloss": "条件限定被写成因果。原文「当 X 超过 0.35 时」→ 改文「因为 X 超过 0.35」，限定变成了机制解释。",
+    "conditional_markers": ["when", "whenever", "if", "unless", "only if", "only when",
+                            "provided that", "in cases where", "as long as",
+                            "当", "如果", "若", "除非", "在…时"],
+    "causal_markers": ["because", "since", "due to", "owing to", "as a result",
+                       "therefore", "thus", "hence", "causes", "leads to", "explains",
+                       "因为", "由于", "因此", "所以", "导致", "解释了"]
+  },
+  "attribution": {
+    "gloss": "提出者被抹掉。原文「Several authors attribute X」→ 改文变成被动语态，谁说的消失了，读者无法回溯。",
+    "terms": ["authors", "author", "study", "studies", "researchers", "group",
+              "et al", "reported by", "proposed by", "argued by", "文献", "作者", "研究者"]
+  },
+  "deontic": {
+    "gloss": "事实陈述变成规范要求。occur→should occur、is→must be，把描述写成了义务。",
+    "terms": ["should", "must", "ought to", "shall", "need to", "required to",
+              "it is necessary to", "应当", "必须", "需", "应该"]
+  },
+  "equivalence": {
+    "gloss": "等价值换算表：数值比较前先把两边化到同一基准，避免把 12.7 km→12700 m 当成改了数据。",
+    "units": {
+      "km": ["m", 1000.0],
+      "m": ["m", 1.0],
+      "cm": ["m", 0.01],
+      "mm": ["m", 0.001],
+      "μm": ["m", 1e-06],
+      "um": ["m", 1e-06],
+      "nm": ["m", 1e-09],
+      "kg": ["g", 1000.0],
+      "g": ["g", 1.0],
+      "mg": ["g", 0.001],
+      "μg": ["g", 1e-06],
+      "ng": ["g", 1e-09],
+      "h": ["s", 3600.0],
+      "min": ["s", 60.0],
+      "s": ["s", 1.0],
+      "ms": ["s", 0.001],
+      "M": ["mol/L", 1.0],
+      "mM": ["mol/L", 0.001],
+      "μM": ["mol/L", 1e-06],
+      "nM": ["mol/L", 1e-09],
+      "L": ["L", 1.0],
+      "mL": ["L", 0.001],
+      "μL": ["L", 1e-06],
+      "dL": ["L", 0.1],
+      "Da": ["Da", 1.0],
+      "kDa": ["Da", 1000.0],
+      "Hz": ["Hz", 1.0],
+      "kHz": ["Hz", 1000.0],
+      "MHz": ["Hz", 1000000.0],
+      "GHz": ["Hz", 1000000000.0],
+      "W": ["W", 1.0],
+      "kW": ["W", 1000.0],
+      "mW": ["W", 0.001],
+      "V": ["V", 1.0],
+      "mV": ["V", 0.001],
+      "kPa": ["Pa", 1000.0],
+      "MPa": ["Pa", 1000000.0],
+      "Pa": ["Pa", 1.0]
+    },
+    "number_words": {
+      "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+      "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+      "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17,
+      "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40,
+      "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
+      "hundred": 100, "thousand": 1000
+    },
+    "percent_tolerance": 1e-09,
+    "relative_tolerance": 1e-06
+  },
+  "limits": [
+    "守卫是词表法，覆盖不到「完全换一套近义词」的改写；这类只能靠改写幅度与人工。",
+    "极性词对只收录常见项，反义但不在表内的仍会漏。",
+    "等价值换算只覆盖表中的单位；表外单位仍会报数值差异（宁可报，不可漏）。"
+  ]
+}

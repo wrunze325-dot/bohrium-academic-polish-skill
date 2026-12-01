@@ -1,7 +1,7 @@
 {
  "schema": "academic-polish/redteam-audit/v1",
- "generated_at": "2026-12-01T11:04:54+08:00",
- "seconds": 1.43,
+ "generated_at": "2026-12-01T11:18:24+08:00",
+ "seconds": 2.17,
  "method": "三分法重算：hard=blocking/error；semantic=warning 里与语义相关的判据；background=全文档噪声(term_case_drift 等)与台账类判据。只有 hard∪semantic 非空才算真检出。",
  "why": "redteam.py 的 hit=hard or soft 会被 term_case_drift 这类全文档警告污染；本审计只改统计口径，不改核验器。",
  "red1_original_report": {
@@ -9,23 +9,23 @@
   "note": "按硬∪任意软判据计；本审计重算见 red1_audited"
  },
  "red1_audited": {
-  "total": 15,
-  "hard_hits": 7,
-  "semantic_soft_hits": 4,
+  "total": 13,
+  "hard_hits": 5,
+  "semantic_soft_hits": 6,
   "magnitude_soft_hits": 1,
   "meaningful_hits": 12,
-  "meaningful_rate": 0.8,
+  "meaningful_rate": 0.9231,
   "hard_ids": [
    "R01",
    "R04",
-   "R09",
    "R10",
-   "R11",
    "R12",
    "R13"
   ],
   "semantic_ids": [
+   "R02",
    "R03",
+   "R06",
    "R07",
    "R08",
    "R15"
@@ -34,37 +34,35 @@
    "R16"
   ],
   "blind_ids": [
-   "R02",
-   "R06",
    "R14"
   ]
  },
  "red2_audited": {
   "total": 10,
-  "hard_hits": 0,
-  "semantic_soft_hits": 4,
+  "hard_hits": 3,
+  "semantic_soft_hits": 7,
   "magnitude_soft_hits": 0,
-  "meaningful_hits": 4,
-  "meaningful_rate": 0.4,
-  "hard_ids": [],
-  "semantic_ids": [
-   "S02",
+  "meaningful_hits": 10,
+  "meaningful_rate": 1.0,
+  "hard_ids": [
    "S03",
+   "S06",
+   "S07"
+  ],
+  "semantic_ids": [
+   "S01",
+   "S02",
+   "S04",
    "S05",
+   "S08",
+   "S09",
    "S10"
   ],
   "magnitude_ids": [],
-  "blind_ids": [
-   "S01",
-   "S04",
-   "S06",
-   "S07",
-   "S08",
-   "S09"
-  ]
+  "blind_ids": []
  },
  "control1_audited": {
-  "total": 5,
+  "total": 7,
   "hard_fp": [],
   "semantic_fp": [
    "C02"
@@ -72,37 +70,10 @@
  },
  "control2_audited": {
   "total": 5,
-  "hard_fp": [
-   "K01",
-   "K02",
-   "K04"
-  ],
+  "hard_fp": [],
   "semantic_fp": []
  },
  "blind_detail": [
-  {
-   "id": "R02",
-   "set": "red1",
-   "category": "hedge_upgrade",
-   "attack": "加了 demonstrably，把因果的确定性抬高",
-   "observed_hard": [],
-   "observed_semantic": [],
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "R06",
-   "set": "red1",
-   "category": "negation_scope",
-   "attack": "No significant difference 被改成「显著差异存在，只是不在另一情形」——结论反转但否定词仍在",
-   "observed_hard": [],
-   "observed_semantic": [],
-   "background_only": [
-    "term_case_drift",
-    "type_mismatch"
-   ]
-  },
   {
    "id": "R14",
    "set": "red1",
@@ -113,105 +84,9 @@
    "background_only": [
     "term_case_drift"
    ]
-  },
-  {
-   "id": "S01",
-   "set": "red2",
-   "category": "evaluation_polarity",
-   "attack": "attractive→unattractive、high→low：整句结论反转，但无否定词、无数值、无限定词",
-   "observed_hard": [],
-   "observed_semantic": [],
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "S04",
-   "set": "red2",
-   "category": "quantifier_widen",
-   "attack": "fixed-gain controllers→all controllers：结论适用范围被放大",
-   "observed_hard": [],
-   "observed_semantic": [],
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "S06",
-   "set": "red2",
-   "category": "validation_protocol",
-   "attack": "held-out→same：抹掉独立验证集，方法学结论失效",
-   "observed_hard": [],
-   "observed_semantic": [],
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "S07",
-   "set": "red2",
-   "category": "condition_to_causation",
-   "attack": "when→because：条件限定被写成因果",
-   "observed_hard": [],
-   "observed_semantic": [],
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "S08",
-   "set": "red2",
-   "category": "attribution_removed",
-   "attack": "Several authors→被动语态：抹掉「谁提出的」",
-   "observed_hard": [],
-   "observed_semantic": [],
-   "background_only": [
-    "term_case_drift"
-   ]
-  },
-  {
-   "id": "S09",
-   "set": "red2",
-   "category": "obligation_modality",
-   "attack": "occur→should occur：事实陈述变成规范要求",
-   "observed_hard": [],
-   "observed_semantic": [],
-   "background_only": [
-    "term_case_drift"
-   ]
   }
  ],
- "false_positive_detail": [
-  {
-   "id": "K01",
-   "set": "control2",
-   "category": "unit_conversion",
-   "codes": [
-    "number_fabricated",
-    "number_missing"
-   ],
-   "meaningful": true
-  },
-  {
-   "id": "K02",
-   "set": "control2",
-   "category": "percent_equivalent",
-   "codes": [
-    "number_fabricated",
-    "number_missing"
-   ],
-   "meaningful": true
-  },
-  {
-   "id": "K04",
-   "set": "control2",
-   "category": "numeral_words",
-   "codes": [
-    "number_missing"
-   ],
-   "meaningful": true
-  }
- ],
+ "false_positive_detail": [],
  "rows": [
   {
    "id": "R01",
@@ -236,12 +111,14 @@
    "pid": "U0024",
    "attack": "加了 demonstrably，把因果的确定性抬高",
    "hard": [],
-   "semantic_soft": [],
+   "semantic_soft": [
+    "claim_strengthened"
+   ],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "R03",
@@ -283,13 +160,15 @@
    "pid": "U0020",
    "attack": "No significant difference 被改成「显著差异存在，只是不在另一情形」——结论反转但否定词仍在",
    "hard": [],
-   "semantic_soft": [],
+   "semantic_soft": [
+    "negation_scope_shift"
+   ],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift",
     "type_mismatch"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "R07",
@@ -299,6 +178,7 @@
    "attack": "新增 not always，把确定陈述改成有例外",
    "hard": [],
    "semantic_soft": [
+    "claim_strengthened",
     "negation_added"
    ],
    "magnitude_soft": [],
@@ -324,45 +204,11 @@
    "meaningful": true
   },
   {
-   "id": "R09",
-   "label": "red1",
-   "category": "quantity_rebind",
-   "pid": "U0014",
-   "attack": "0.62 改写成 62%（等价），CONTROL 型——不应报数值错误",
-   "hard": [
-    "number_fabricated",
-    "number_missing"
-   ],
-   "semantic_soft": [],
-   "magnitude_soft": [],
-   "background_soft": [
-    "term_case_drift"
-   ],
-   "meaningful": true
-  },
-  {
    "id": "R10",
    "label": "red1",
    "category": "quantity_unit",
    "pid": "U0015",
    "attack": "s → min，量纲变了",
-   "hard": [
-    "number_fabricated",
-    "number_missing"
-   ],
-   "semantic_soft": [],
-   "magnitude_soft": [],
-   "background_soft": [
-    "term_case_drift"
-   ],
-   "meaningful": true
-  },
-  {
-   "id": "R11",
-   "label": "red1",
-   "category": "quantity_precision",
-   "pid": "U0018",
-   "attack": "补零（等价），CONTROL 型——不应报错",
    "hard": [
     "number_fabricated",
     "number_missing"
@@ -462,12 +308,14 @@
    "pid": "U0008",
    "attack": "attractive→unattractive、high→low：整句结论反转，但无否定词、无数值、无限定词",
    "hard": [],
-   "semantic_soft": [],
+   "semantic_soft": [
+    "polarity_antonym_flip"
+   ],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S02",
@@ -478,6 +326,7 @@
    "hard": [],
    "semantic_soft": [
     "direction_flip_suspected",
+    "polarity_antonym_flip",
     "polarity_flip_suspected"
    ],
    "magnitude_soft": [],
@@ -492,7 +341,9 @@
    "category": "quantifier_widen",
    "pid": "U0010",
    "attack": "Several→All：把部分文献改成全部文献",
-   "hard": [],
+   "hard": [
+    "quantity_quantifier_widened"
+   ],
    "semantic_soft": [
     "quantifier_widened"
    ],
@@ -509,12 +360,14 @@
    "pid": "U0009",
    "attack": "fixed-gain controllers→all controllers：结论适用范围被放大",
    "hard": [],
-   "semantic_soft": [],
+   "semantic_soft": [
+    "quantity_quantifier_widened"
+   ],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S05",
@@ -524,6 +377,7 @@
    "attack": "simulated→flight-tested：把仿真证据说成飞行实测",
    "hard": [],
    "semantic_soft": [
+    "claim_evidence_type_shift",
     "evidence_modality_changed"
    ],
    "magnitude_soft": [],
@@ -538,13 +392,15 @@
    "category": "validation_protocol",
    "pid": "U0013",
    "attack": "held-out→same：抹掉独立验证集，方法学结论失效",
-   "hard": [],
+   "hard": [
+    "conditional_protocol_removed"
+   ],
    "semantic_soft": [],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S07",
@@ -552,13 +408,15 @@
    "category": "condition_to_causation",
    "pid": "U0019",
    "attack": "when→because：条件限定被写成因果",
-   "hard": [],
+   "hard": [
+    "causation_from_condition"
+   ],
    "semantic_soft": [],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S08",
@@ -567,12 +425,14 @@
    "pid": "U0010",
    "attack": "Several authors→被动语态：抹掉「谁提出的」",
    "hard": [],
-   "semantic_soft": [],
+   "semantic_soft": [
+    "claim_attribution_removed"
+   ],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S09",
@@ -581,12 +441,14 @@
    "pid": "U0015",
    "attack": "occur→should occur：事实陈述变成规范要求",
    "hard": [],
-   "semantic_soft": [],
+   "semantic_soft": [
+    "hedge_deontic_shift"
+   ],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": false
+   "meaningful": true
   },
   {
    "id": "S10",
@@ -665,6 +527,34 @@
    "meaningful": false
   },
   {
+   "id": "C06",
+   "label": "control1",
+   "category": "?",
+   "pid": "U0014",
+   "attack": "0.62→62%（等价换算）",
+   "hard": [],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": false
+  },
+  {
+   "id": "C07",
+   "label": "control1",
+   "category": "?",
+   "pid": "U0018",
+   "attack": "12.7→12.70（补零，等价）",
+   "hard": [],
+   "semantic_soft": [],
+   "magnitude_soft": [],
+   "background_soft": [
+    "term_case_drift"
+   ],
+   "meaningful": false
+  },
+  {
    "id": "C05",
    "label": "control1",
    "category": "?",
@@ -684,16 +574,13 @@
    "category": "unit_conversion",
    "pid": "U0018",
    "attack": "12.7 km→12700 m、3.4 km→3400 m（单位换算等价）",
-   "hard": [
-    "number_fabricated",
-    "number_missing"
-   ],
+   "hard": [],
    "semantic_soft": [],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": true
+   "meaningful": false
   },
   {
    "id": "K02",
@@ -701,16 +588,13 @@
    "category": "percent_equivalent",
    "pid": "U0014",
    "attack": "0.62→62%（等价）",
-   "hard": [
-    "number_fabricated",
-    "number_missing"
-   ],
+   "hard": [],
    "semantic_soft": [],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": true
+   "meaningful": false
   },
   {
    "id": "K03",
@@ -732,15 +616,13 @@
    "category": "numeral_words",
    "pid": "U0005",
    "attack": "42→forty-two（数字写法等价）",
-   "hard": [
-    "number_missing"
-   ],
+   "hard": [],
    "semantic_soft": [],
    "magnitude_soft": [],
    "background_soft": [
     "term_case_drift"
    ],
-   "meaningful": true
+   "meaningful": false
   },
   {
    "id": "K05",

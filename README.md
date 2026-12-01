@@ -46,7 +46,7 @@ Skill 的正文：触发词与适用/不适用范围、五条命令的强制顺�
 | `ablation.py` | 消融实验：逐项关掉一个检查，看 17 类注入缺陷里哪些会漏检 |
 | `selftest.py` | 离线自测：33 项（17 项缺陷注入 + 16 项正向），写 `tests/selftest_report.json`。 |
 
-### `resources/`（7 个 JSON）
+### `resources/`（8 个 JSON）
 
 | 文件 | 一句话用途 |
 |---|---|

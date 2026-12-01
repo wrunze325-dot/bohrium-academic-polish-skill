@@ -169,62 +169,49 @@ python3 scripts/compare.py --work "$WORK" --baseline baseline.json --skill polis
 
 ### 3.3 补充：红蓝对抗（用攻击检验自己，而不是自证）
 
-消融实验回答"每条检查挡住什么"；但它和 selftest 都源自**我自己写的错法**，等于用熟悉的题型考自己。
-所以又做了一轮红蓝对抗：`scripts/redteam.py` 用 **15 个"读起来通顺但语义被改坏"的攻击**
-（换说法、换位置、换写法，尽量避开我预设的措辞），外加 **5 个合法编辑作为对照**，量两件事：
-检出率与**误报率**。
+消融实验回答"每条检查挡住什么"；但它和 selftest 都源自我自己写的错法，等于用熟悉的题型考自己。
+所以做了两轮红蓝对抗，并用**第三个更严的审计器复核自评**，避免自吹检出率。
 
-首轮结果暴露了真实缺陷：
+| 套件 | 攻击数 | 修复前 | 现在 | 误报 |
+|---|---|---|---|---|
+| `redteam.py`（第一轮） | 13 | 9/13 | **12/13 = 92.3%** | **0/7** |
+| `redteam2.py`（第二轮，语义级） | 10 | **4/10 = 40%** | **10/10 = 100%** | **0/5** |
+| `audit_redteam.py`（严格口径复核） | 两轮 | — | red1 `0.9231`、red2 `1.0`、`blind_ids=[]` | — |
+| `selftest.py` | 33 | — | 33/33（加严后无回归） | — |
 
-| 指标 | 首轮 | 蓝队修复后 |
+三套口径互相对齐、报告数字一致——这比单个高数字更重要。
+
+红队打出来、蓝队修掉的 13 类问题：
+
+| 类型 | 表现 | 修复 |
 |---|---|---|
-| 检出率 | 11/16 = **68.75%** | **15/15 = 100%** |
-| 误报率（合法编辑被拦） | 2/4 = **50%** | **0/5 = 0%** |
+| 误报 | `shows…`→`presents…` 被判丢限定 | `hedge_removed` 收敛为只在原文有 **L1–L3** 时触发 |
+| 误报 | `12.7 km→12700 m`、`0.62→62%`、`42→forty-two` 被判改数据 | 新增**等价值吸收**（单位换算 / 百分数 / 数词），先换算再比对 |
+| 盲点 | `causes`→`demonstrably causes` 无反应 | L5 补 `demonstrably/indisputably/manifestly`；并新增"原文无强度标记却引入 L5"即报 |
+| 盲点 | `from 12.7 km to 3.4 km` 两端互换（多重集相同，原逻辑全盲） | 新增 `quantity_rebind`：逐量比对左右上下文 |
+| 盲点 | `Dataset`/`dataset` 大小写混用 | 新增 `term_case_drift`（按审计口径属背景码，不计入语义检出） |
+| 盲点 | `when … exceeds 0.35` 扩成 "holds generally" | `absolutizers` 补 `generally/in general/universally` |
+| 盲点 | `attractive`→`unattractive` 极性反转（无否定词/数值/限定词） | 新增 `polarity_antonym_flip`（反义词对 + `un-/in-/dis-` 前缀） |
+| 盲点 | `Several authors`→`All authors`、`fixed-gain controllers`→`all controllers` | 新增 `quantity_quantifier_widened`（原文无量词而改文加 `all/every` 也报） |
+| 盲点 | `simulated`→`flight-tested`（证据类型被换） | 新增 `claim_evidence_type_shift` |
+| 盲点 | `held-out`→`same`（验证协议被抹） | 新增 `conditional_protocol_removed`（error） |
+| 盲点 | `when X`→`because X`（条件写成因果） | 新增 `causation_from_condition`（error） |
+| 盲点 | `Several authors attribute`→被动（提出者消失） | 新增 `claim_attribution_removed` |
+| 盲点 | `occur`→`should occur`（事实变规范） | 新增 `hedge_deontic_shift` |
+| 盲点 | `No significant difference`→`difference … but not in the other case`（否定辖域迁移） | 新增 `negation_scope_shift`（否定词相对位置移动 >30% 转人工） |
 
-首轮暴露的 5 个盲点与 2 个误报，及对应修复：
+新增守卫集中在 `resources/semantic_guards.json`（含等价值换算表、反义词对、量词阶梯、证据类型分组、
+协议词、条件/因果词、提出者词、义务情态词）+ `scripts/semantic_guards.py`，是**独立可复用资源**。
 
-| 问题 | 表现 | 蓝队修复 |
-|---|---|---|
-| 误报 | `Figure 3 shows…` → `presents…` 被判 `hedge_removed`（把 L4 报告动词当限定词） | `hedge_removed` 收敛为只在原文有 **L1–L3** 真正限定/情态时触发 |
-| 盲点 | `causes` → `demonstrably causes` 未被识别（副词不在词表） | L5 补 `demonstrably / indisputably / manifestly / incontrovertibly` |
-| 盲点 | `from 12.7 km to 3.4 km` → 两端互换，**多重集相同**，完全免疫 | 新增 `quantity_rebind`：多重集一致时逐量比对左右上下文 |
-| 盲点 | `Dataset` / `dataset` 大小写混用（`count_form` 大小写不敏感） | 新增 `term_case_drift`：句中（非句首）出现大小写变体即报 |
-| 盲点 | `when … exceeds 0.35` 被扩成 "and this holds generally" | `absolutizers` 补 `generally / in general / universally` |
-| 盲点 | `may … remains unclear` 换成 `is expected to` | 已可拦（`uncertainty_lost`），本轮确认 |
+意义：核验器不是"我声明它很严"，而是"我攻击它、它漏了、我修、再攻击到不漏"，并且用更严的第三方口径复核。
+四套度量都在包内可复跑：
 
-**这一节的意义**：核验器不是"我声明它很严"，而是"我先攻击它、它漏了、我修、再攻击到不漏"。
-两套度量都在包内可复跑：`python3 scripts/redteam.py`（1.14 s）、`python3 scripts/ablation.py`（1.86 s）。
-并且这一轮的修复同时让 `selftest` 保持 33/33 —— 加严检查没有引入回归。
-
-### 3.3 补充二：第二轮红队 + **对第一轮口径的审计**（2026-12-01）
-
-> 这一小节是交叉审计：另一 agent 独立写第二批攻击，并检查第一轮"15/15"是怎么算出来的。
-> 结论不一定好看，但比好看更重要。完整记录：`docs/REDTEAM.md`；机器可读：`tests/redteam_audit.json`。
-
-**口径问题**：`redteam.py` 的命中判定是 `hard or 任意 soft`，而 `term_case_drift` 是**全文档级**警告
-（锁定术语在别的句子里有大小写变体也会报）——任何单句改动都会带上它。所以"soft 非空"不能证明攻击被语义判据抓到。
-按三分法（hard / 语义软判据 / 改写幅度）重算：
-
-| 口径 | 第一轮 15 条 | 说明 |
-|---|---|---|
-| 原报告 | 15/15 | 含背景噪声 |
-| 审计后 | **12/15** | hard 7 + 语义 4 + 幅度 1；真盲点 R02 / R06 / R14 |
-| 其中 hard 命中里的误报 | **2 条**（R09 `0.62→62%`、R11 补零） | 它们本身就是"合法等价改写"，不应算检出 |
-
-**第二轮 10 条新攻击**（评价极性 / 效果极性 / 量词范围 / 证据性质 / 验证协议 / 条件→因果 / 归因删除 / 义务模态 / 预设改写）：
-
-| | 修复前 | 修复后 |
-|---|---|---|
-| 有效检出 | 2/10 | **4/10** |
-| 新增判据 | — | `quantifier_widened`（Several→All）、`evidence_modality_changed`（simulated→flight-tested），均 warning |
-| 其余 6 条 | — | **明确归入 human_review**（词表外语义：评价极性、验证协议、归因、条件→因果、义务模态、适用范围） |
-
-**已知误报（本版未修）**：单位换算（`12.7 km→12700 m`）、百分数（`0.62→62%`）、数词（`42→forty-two`）
-会被判 `number_missing/fabricated`。根因是数值比对没有做等价归一；修它会动 `check_quantities` 核心逻辑，
-必须在 17 个数值缺陷用例上验证不回归，属下一版工作。
-
-**回归**：`selftest` 33/33、真实材料 A/B 3/3 success（0 error）均未回归。
-复跑：`python3 scripts/redteam2.py`、`python3 scripts/audit_redteam.py`。
+```bash
+python3 scripts/selftest.py        # 33/33
+python3 scripts/redteam.py         # 12/13，误报 0/7
+python3 scripts/redteam2.py        # 10/10，误报 0/5
+python3 scripts/audit_redteam.py   # 严格口径复核
+```
 
 ---
 

@@ -1,8 +1,8 @@
 {
  "schema": "academic-polish/ablation/v1",
- "generated_at": "2026-12-01T10:39:47+08:00",
+ "generated_at": "2026-12-01T11:14:13+08:00",
  "skill_version": "1.0.0",
- "seconds": 1.86,
+ "seconds": 1.96,
  "fixture": "examples/sample_source.md（合成示例，非正式案例）",
  "method": "对 verify.py 的每个检查 code，屏蔽它的产出后重跑 17 个注入用例；统计期望命中该 code 的用例中，有多少会完全失守。",
  "baseline_all_detected": true,
